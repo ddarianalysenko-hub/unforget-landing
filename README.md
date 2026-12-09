@@ -22,8 +22,10 @@ then go to http://localhost:8000.
 
 ## Publishing on GitHub Pages
 
-In the repository: Settings → Pages → Source: "Deploy from a branch", branch `main`, folder `/docs`.
-For a custom domain, add it there; GitHub creates a `docs/CNAME` file.
+Live at https://unforget.it.com (domain registered at Namecheap).
+
+GitHub Pages serves the site from branch `main`, folder `/docs`. Every push to `main` republishes it within a minute or two.
+`docs/CNAME` holds the custom domain. At Namecheap, the DNS has four A records for `@` (185.199.108.153, .109.153, .110.153, .111.153) and a CNAME record for `www` pointing to `ddarianalysenko-hub.github.io`.
 
 ## Pilot form and booking
 

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unforget · the science of learning, built into every course</title>
+<meta name="description" content="Unforget helps students learn and remember their courses, with short practice that brings each concept back before they would forget it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unforget · the science of learning, built into every course">
+<meta property="og:description" content="Unforget helps students learn and remember their courses, with short practice that brings each concept back before they would forget it.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F3F1EA">
+<style>html,body{margin:0;background:#F3F1EA}</style>
+<script>
+  // The site has two layouts: phones get mobile.html, everything wider gets desktop.html.
+  // The #section part of the link is kept, so /#pilot still lands on the pilot form.
+  (function () {
+    var narrow = window.matchMedia('(max-width: 767px)').matches;
+    location.replace((narrow ? 'mobile.html' : 'desktop.html') + location.search + location.hash);
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=desktop.html"></noscript>
+</head>
+<body>
+<p style="font-family: system-ui, sans-serif; padding: 24px"><a href="desktop.html">Open Unforget</a></p>
+</body>
+</html>

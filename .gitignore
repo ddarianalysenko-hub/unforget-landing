@@ -1,0 +1,10 @@
+# Working notes and reviews (kept locally, not published)
+original/
+.impeccable/
+unforget-desktop-ux-review.md
+unforget-mobile-ux-review.md
+FIX-SPEC.md
+COPY-PROPOSALS.md
+
+# System files
+.DS_Store

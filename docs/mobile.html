@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unforget · the science of learning, built into every course</title>
+<meta name="claude:search" content="The phone layout of the Unforget landing page, a marketing site for a university learning tool. Visitors read about the problem, how it works for professors and students, the research behind it, and can fill in a pilot form. Cream paper look with black ink and a lime highlighter, product mockups of a laptop dashboard and a phone quiz.">
+<meta name="description" content="Unforget helps students learn and remember their courses, with short practice that brings each concept back before they would forget it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unforget · the science of learning, built into every course">
+<meta property="og:description" content="Unforget helps students learn and remember their courses, with short practice that brings each concept back before they would forget it.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F3F1EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23DDEF6E'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='32' font-weight='700' fill='%23151515'%3Eun%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F1EA}
+a{color:#151515}a:hover{color:#000}
+button{font-family:inherit}
+@keyframes uf-hide{0%,35%{opacity:1}45%,100%{opacity:0}}
+@keyframes uf-show{0%,35%{opacity:0}45%,100%{opacity:1}}
+@keyframes uf-fill{0%,40%{width:30%}70%,100%{width:85%}}
+@keyframes uf-grow{from{clip-path:inset(0 100% 0 0 round 10px)}to{clip-path:inset(0 0 0 0 round 10px)}}
+@keyframes uf-pop{0%,55%{opacity:0}75%,100%{opacity:1}}
+@keyframes uf-draw2{0%{stroke-dashoffset:560}70%,100%{stroke-dashoffset:0}}
+@keyframes uf-dot1{0%,12%{opacity:0;transform:scale(.4)}18%,100%{opacity:1;transform:none}}
+@keyframes uf-dot2{0%,30%{opacity:0}36%,100%{opacity:1}}
+@keyframes uf-dot3{0%,52%{opacity:0}58%,100%{opacity:1}}
+@keyframes uf-b1{0%,5%{opacity:0;transform:translateY(6px)}12%,100%{opacity:1;transform:none}}
+@keyframes uf-b2{0%,28%{opacity:0;transform:translateY(6px)}36%,100%{opacity:1;transform:none}}
+@keyframes uf-b3{0%,55%{opacity:0;transform:translateY(6px)}63%,100%{opacity:1;transform:none}}
+@keyframes uf-lv1{0%,3%{height:0}12%,100%{height:100%}}
+@keyframes uf-lv2{0%,36%{height:0}45%,100%{height:100%}}
+@keyframes uf-lv3{0%,69%{height:0}78%,100%{height:100%}}
+@keyframes uf-q1{0%,3%{opacity:0}8%,30%{opacity:1}34%,100%{opacity:0}}
+@keyframes uf-q2{0%,36%{opacity:0}41%,63%{opacity:1}67%,100%{opacity:0}}
+@keyframes uf-q3{0%,69%{opacity:0}74%,100%{opacity:1}}
+[data-uf-sci] .uf-once{animation-play-state:var(--uf-ps, paused)!important}
+/* Hero phone: the quiz plays once, then rests on the answered state */
+@keyframes uf-h-sel{0%,40%{background:#FFFFFF;color:#4A4A45;border-color:#DAD7CE}55%,100%{background:#151515;color:#FAF9F4;border-color:#151515;font-weight:600}}
+@keyframes uf-h-on{0%,40%{opacity:0}55%,100%{opacity:1}}
+@keyframes uf-h-fb{0%,60%{opacity:0;transform:translateY(5px)}80%,100%{opacity:1;transform:none}}
+@keyframes uf-h-nx{0%,75%{background:#E3E0D6;color:#7A776E}90%,100%{background:#151515;color:#FAF9F4}}
+@keyframes uf-fade{from{opacity:0}to{opacity:1}}
+
+/* Tokens (DESIGN.md) */
+:root{
+  --ink:#151515;--cream:#F3F1EA;--lime:#DDEF6E;--lime-wash:#EEF5C4;--page-white:#FAF9F4;--card-white:#FFFFFF;
+  --graphite:#4A4A45;--pencil:#6A675F;--faint-pencil:#A9A69C;--rule:#D9D6CC;--field-edge:#C9C6BC;--ink-on-dark:#D6D4CC;--error-red:#B3261E;
+  --sp-xs:8px;--sp-sm:12px;--sp-md:16px;--sp-lg:24px;--sp-xl:32px;--sp-2xl:48px;--sp-3xl:64px;--sp-4xl:96px;
+  --r-xs:4px;--r-sm:8px;--r-md:10px;--r-lg:14px;--r-xl:18px;--r-panel:28px;--r-pill:999px;
+  --section-gap:clamp(64px,16vw,96px);--hdr-h:60px;--tab-h:44px;
+  --shadow-card:0 1px 2px rgba(21,21,21,.04),0 8px 20px -12px rgba(21,21,21,.22);
+}
+html{scroll-padding-top:var(--hdr-h)}
+
+/* Browser surfaces */
+::selection{background:var(--lime);color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.uf-on-dark:focus-visible{outline-color:var(--lime)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:2px;border-color:var(--ink)!important}
+::placeholder{color:#6A675F;opacity:1}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.uf-num{font-variant-numeric:tabular-nums}
+.uf-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* Skip link */
+.uf-skip{position:absolute;left:12px;top:-200px;z-index:100;background:var(--ink);color:#FFFFFF;padding:0 20px;min-height:44px;display:inline-flex;align-items:center;border-radius:var(--r-pill);font-weight:600;font-size:15px;text-decoration:none}
+.uf-skip:focus,.uf-skip:hover{top:8px;color:#FFFFFF}
+
+/* Section labels: one mono style everywhere */
+.uf-label{font-family:inherit;font-size:14px;font-weight:600;letter-spacing:0;line-height:1.4;color:var(--graphite);margin:0;text-transform:none}
+
+/* Anchored sections clear the sticky header (and the folder tab where there is one) */
+#main,#how,#who{scroll-margin-top:var(--hdr-h)}
+#science,#pilot{scroll-margin-top:calc(var(--hdr-h) + var(--tab-h) + 8px)}
+
+/* Controls */
+.uf-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:var(--r-md);background:var(--ink);color:#FFFFFF;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.uf-btn:hover{background:#000;color:#FFFFFF}
+@media (max-width: 374px){.uf-tag-d{display:none}}
+.uf-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.uf-link:hover{text-decoration-thickness:2px}
+.uf-track{scrollbar-width:none}
+.uf-track::-webkit-scrollbar{display:none}
+.uf-err{margin:0;font-size:14px;font-weight:600;line-height:1.4;color:var(--error-red)}
+.uf-status{margin:12px 0 0}
+.uf-status:empty{margin:0}
+
+@media (prefers-reduced-motion: no-preference){
+  .uf-btn,.uf-press{transition:transform .2s cubic-bezier(.2,.7,.2,1),background-color .2s ease-out}
+  .uf-btn:hover{transform:translateY(-1px)}
+  .uf-btn:active,.uf-press:active{transform:translateY(1px)}
+  .uf-pill{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .uf-tab{transition:color .3s ease-out}
+  /* Problem rows: number, sentence, source reveal in sequence (only once JS has armed it) */
+  .uf-motion .uf-rv{opacity:0;transform:translateY(10px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+  .uf-motion .is-in .uf-rv{opacity:1;transform:none}
+  .uf-motion .is-in .uf-rv2{transition-delay:.12s}
+  .uf-motion .is-in .uf-rv3{transition-delay:.24s}
+}
+/* Reduced motion: every animation jumps to its meaningful final state (nothing with content stays hidden) */
+.uf-row .uf-name{background:linear-gradient(transparent 60%,var(--lime) 60%) no-repeat 0 0/0% 100%;transition:background-size .35s cubic-bezier(.2,.7,.2,1)}
+.uf-row.is-lit .uf-name,.uf-row:hover .uf-name{background-size:100% 100%}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;animation-fill-mode:both!important;animation-play-state:running!important;transition-duration:0s!important;transition-delay:0s!important}
+  [data-uf-sci] .uf-once{animation-play-state:running!important}
+  .uf-rv{opacity:1!important;transform:none!important}
+}
+section > p, section > div > p, #who p {line-height:1.5}
+h1,h2,h3,h4,b,strong{font-weight:600}
+</style>
+<style>#uf-root{max-width:430px;margin:0 auto;background:#F3F1EA;min-height:100vh;box-shadow:0 0 0 1px #E3E0D6}html{background:#E9E7E0}body{background:transparent!important}</style>
+</head>
+<body>
+<div id="uf-root"></div>
+<template id="uf-tpl">
+<div style="font-family: 'Instrument Sans', system-ui, sans-serif; color: var(--ink); background: var(--cream); font-size: 17px; line-height: 1.5">
+
+<!-- NAV -->
+<a href="#main" class="uf-skip">Skip to content</a>
+<header id="uf-header" style="position: sticky; top: 0; z-index: 40; background: rgba(243,241,234,.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid {{hdrLine}}"><div style="height: 60px; box-sizing: border-box; padding: 0 12px 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 8px"><div style="display: flex; align-items: center; gap: 4px; font-size: 22px; font-weight: 600; letter-spacing: -0.5px"><span style="background: var(--lime); padding: 0 6px; border-radius: 6px">un</span><span>forget</span></div><div style="display: flex; align-items: center; gap: 8px"><a href="#pilot" class="uf-press" style="display: {{hdrCta}}; text-decoration: none; border: 1.5px solid var(--ink); color: var(--ink); padding: 0 14px; min-height: 44px; box-sizing: border-box; align-items: center; border-radius: var(--r-md); font-weight: 600; font-size: 15px">Join the pilot</a><button type="button" id="uf-menu-btn" aria-label="Menu" aria-controls="uf-menu" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink); border-radius: var(--r-md)"><sc-if value="{{menuClosed}}"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#151515" stroke-width="2" stroke-linecap="round"><path d="M3 6h16M3 11h16M3 16h16"/></svg></sc-if><sc-if value="{{menuOpen}}"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#151515" stroke-width="2" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></sc-if></button></div></div><nav id="uf-menu" aria-label="Sections" style="display: {{menuDisp}}; position: absolute; top: 60px; left: 0; right: 0; background: var(--cream); border-bottom: 1px solid var(--rule); box-shadow: 0 16px 24px -16px rgba(21,21,21,.25)"><a href="#how" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 52px; padding: 0 20px; text-decoration: none; font-size: 17px; font-weight: 400; color: var(--ink); border-top: 1px solid var(--rule)">How it works</a><a href="#science" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 52px; padding: 0 20px; text-decoration: none; font-size: 17px; font-weight: 400; color: var(--ink); border-top: 1px solid var(--rule)">The science</a><a href="#who" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 52px; padding: 0 20px; text-decoration: none; font-size: 17px; font-weight: 400; color: var(--ink); border-top: 1px solid var(--rule)">Who it's for</a><a href="#pilot" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 52px; padding: 0 20px; text-decoration: none; font-size: 17px; font-weight: 400; color: var(--ink); border-top: 1px solid var(--rule); font-weight: 600">Join the pilot →</a></nav></header>
+<main id="main" tabindex="-1" style="outline: none">
+
+<!-- 1 HERO -->
+<section id="top" style="max-width: 1240px; margin: 0 auto; padding: 24px 20px 0">
+<h1 style="font-size: 38px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 600; margin: 0">The <span style="background: linear-gradient(transparent 60%, var(--lime) 60%)">science of learning</span> built into every course.</h1>
+<p style="font-size: 17px; line-height: 1.5; color: var(--graphite); margin: 16px 0 0; max-width: 520px">Unforget creates individual learning practices to learn deeper and remember longer.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 32px"><a href="#pilot" id="uf-hero-cta" class="uf-btn">Join the pilot</a><a href="#how" class="uf-link">See how it works ↓</a></div>
+
+<div role="img" aria-label="Unforget on a phone: a student answers a practice question about the price of coffee and gets it right. Behind it, the professor's web dashboard." style="margin-top: 40px; background: var(--lime-wash); border-radius: 20px; height: 340px; position: relative; overflow: hidden"><div aria-hidden="true" style="position: absolute; left: 12px; bottom: 14px; z-index: 3; display: flex; align-items: baseline; gap: 4px; color: var(--ink); white-space: nowrap; background: #FFFFFF; border-radius: 999px; padding: 3px 9px; font-size: 11.5px; line-height: 1.4"><b style="font-weight: 600">Professors</b><span class="uf-tag-d" style="color: var(--graphite)">web app</span></div><div aria-hidden="true" style="position: absolute; right: 12px; bottom: 14px; z-index: 3; display: flex; align-items: baseline; gap: 4px; color: var(--ink); white-space: nowrap; background: #FFFFFF; border-radius: 999px; padding: 3px 9px; font-size: 11.5px; line-height: 1.4"><b style="font-weight: 600">Students</b><span class="uf-tag-d" style="color: var(--graphite)">phone or laptop</span></div><div aria-hidden="true" style="position: absolute; left: 16px; top: 28px; width: 880px; zoom: 0.42"><div style="position: relative; z-index: 1">
+
+<div style="background: #1D1D1F; border-radius: 18px 18px 4px 4px; padding: 14px 14px 20px; box-shadow: 0 0 0 1px #4A4A4E inset, 0 40px 80px -30px rgba(21,21,21,0.45); position: relative">
+<div style="position: absolute; top: 5px; left: 50%; margin-left: -3px; width: 6px; height: 6px; border-radius: 3px; background: #2E2E31; box-shadow: 0 0 0 1px #3C3C40"></div>
+<div style="border-radius: 4px; overflow: hidden; background: #FFFFFF; aspect-ratio: 16 / 10">
+<div style="height: 22px; background: #E9E7E0; border-bottom: 1px solid #D4D1C7; display: flex; align-items: center; gap: 5px; padding: 0 9px">
+<span style="width: 8px; height: 8px; border-radius: 4px; background: #E8695E"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #E9B84A"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #63C15A"></span>
+<span style="margin: 0 auto; width: 46%; height: 14px; background: #FFFFFF; border-radius: 4px; font-size: 8px; color: #7A776E; display: flex; align-items: center; justify-content: center">teach.unforget.app</span>
+</div>
+<div style="display: flex; height: calc(100% - 23px); font-family: 'Instrument Sans', sans-serif; color: #151515; background: #F3F1EA">
+<div style="width: 118px; border-right: 1px solid #E3E0D6; padding: 14px 10px; display: flex; flex-direction: column; gap: 5px; font-size: 11px; background: #FAF9F4">
+<div style="font-weight: 600; font-size: 14px; margin-bottom: 10px"><span style="background: #DDEF6E; padding: 0 4px; border-radius: 4px">un</span>forget</div>
+<div style="background: #151515; color: #FAF9F4; border-radius: 999px; padding: 5px 10px; font-weight: 600">Home</div>
+<div style="padding: 5px 10px">Courses</div><div style="padding: 5px 10px">Groups</div><div style="padding: 5px 10px">Guide</div>
+<div style="margin-top: auto; font-size: 9px; color: #7A776E; line-height: 1.3">Anonymous class data, from 5 students</div>
+</div>
+<div style="flex: 1; min-width: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center"><div style="font-size: 20px; font-weight: 600; letter-spacing: -0.4px">Good morning, Prof. Peeters</div><span style="font-size: 10px; font-weight: 600; background: #DDEF6E; border: 1px solid #151515; border-radius: 999px; padding: 3px 9px">Exam mode opens 6 Jan</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<div style="background: #FFFFFF; border: 1.5px solid #151515; border-radius: 10px; padding: 9px 12px"><div style="font-size: 20px; font-weight: 600; letter-spacing: -0.4px">41 of 52</div><div style="font-size: 10px; color: #4A4A45">students practised this week</div></div><div style="background: #FFFFFF; border: 1.5px solid #151515; border-radius: 10px; padding: 9px 12px"><div style="font-size: 20px; font-weight: 600; letter-spacing: -0.4px"><span style="background: #DDEF6E; padding: 0 4px; border-radius: 4px">74%</span></div><div style="font-size: 10px; color: #4A4A45">of must-know concepts retained</div></div><div style="background: #FFFFFF; border: 1.5px solid #151515; border-radius: 10px; padding: 9px 12px"><div style="font-size: 20px; font-weight: 600; letter-spacing: -0.4px">3</div><div style="font-size: 10px; color: #4A4A45">concepts fading</div></div><div style="background: #FFFFFF; border: 1.5px solid #151515; border-radius: 10px; padding: 9px 12px"><div style="font-size: 20px; font-weight: 600; letter-spacing: -0.4px">1</div><div style="font-size: 10px; color: #4A4A45">module to review</div></div>
+</div>
+<div style="display: flex; gap: 10px; flex: 1; min-height: 0">
+<div style="flex: 1.3; min-width: 0; background: #FFFFFF; border: 1.5px solid #151515; border-radius: 10px; overflow: hidden"><div style="padding: 9px 12px; font-size: 12px; font-weight: 600">Your courses</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-top: 1px solid #E3E0D6"><div style="flex: 1; min-width: 0"><div style="font-size: 12px; font-weight: 600">Introduction to Economics</div><div style="font-size: 10px; color: #7A776E">52 students · 5 of 12 modules</div></div><div style="width: 80px; height: 5px; background: #E3E0D6; border-radius: 3px"><div style="width: 74%; height: 5px; background: #151515; border-radius: 3px"></div></div><span style="font-size: 10px; font-weight: 600; border: 1px solid #151515; border-radius: 999px; padding: 1px 7px">74%</span></div><div style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-top: 1px solid #E3E0D6"><div style="flex: 1; min-width: 0"><div style="font-size: 12px; font-weight: 600">Microeconomics</div><div style="font-size: 10px; color: #7A776E">24 students · 6 of 10 modules</div></div><div style="width: 80px; height: 5px; background: #E3E0D6; border-radius: 3px"><div style="width: 78%; height: 5px; background: #151515; border-radius: 3px"></div></div><span style="font-size: 10px; font-weight: 600; border: 1px solid #151515; border-radius: 999px; padding: 1px 7px">78%</span></div><div style="display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-top: 1px solid #E3E0D6"><div style="flex: 1; min-width: 0"><div style="font-size: 12px; font-weight: 600">Macroeconomics</div><div style="font-size: 10px; color: #7A776E">18 students · 3 of 9 modules</div></div><div style="width: 80px; height: 5px; background: #E3E0D6; border-radius: 3px"><div style="width: 66%; height: 5px; background: #151515; border-radius: 3px"></div></div><span style="font-size: 10px; font-weight: 600; border: 1px solid #151515; border-radius: 999px; padding: 1px 7px">66%</span></div>
+</div>
+<div style="flex: 1; min-width: 0; background: #FFFFFF; border: 1.5px solid #151515; border-radius: 10px; padding: 9px 12px; display: flex; flex-direction: column"><div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600"><span>Class retention</span><span style="font-weight: 600; color: #4A7A12">+16 pts</span></div><div style="font-size: 9px; color: #7A776E; margin-bottom: 8px">Introduction to Economics, by week</div>
+<div style="flex: 1; display: flex; align-items: flex-end; gap: 6px"><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px"><div style="width: 100%; height: 58px; background: #E3E0D6; border: 1px solid #D4D1C7; border-radius: 4px 4px 0 0"></div><span style="font-size: 8px; color: #7A776E">W3</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px"><div style="width: 100%; height: 61px; background: #E3E0D6; border: 1px solid #D4D1C7; border-radius: 4px 4px 0 0"></div><span style="font-size: 8px; color: #7A776E">W4</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px"><div style="width: 100%; height: 64px; background: #E3E0D6; border: 1px solid #D4D1C7; border-radius: 4px 4px 0 0"></div><span style="font-size: 8px; color: #7A776E">W5</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px"><div style="width: 100%; height: 62px; background: #E3E0D6; border: 1px solid #D4D1C7; border-radius: 4px 4px 0 0"></div><span style="font-size: 8px; color: #7A776E">W6</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px"><div style="width: 100%; height: 68px; background: #E3E0D6; border: 1px solid #D4D1C7; border-radius: 4px 4px 0 0"></div><span style="font-size: 8px; color: #7A776E">W7</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px"><div style="width: 100%; height: 71px; background: #E3E0D6; border: 1px solid #D4D1C7; border-radius: 4px 4px 0 0"></div><span style="font-size: 8px; color: #7A776E">W8</span></div><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px"><div style="width: 100%; height: 74px; background: #DDEF6E; border: 1px solid #151515; border-radius: 4px 4px 0 0"></div><span style="font-size: 8px; color: #7A776E">W9</span></div></div></div>
+</div>
+<div style="background: #FFFFFF; border: 1.5px solid #151515; border-radius: 10px; padding: 9px 12px"><div style="font-size: 12px; font-weight: 600; margin-bottom: 7px">Fading this week</div>
+<div style="display: flex; gap: 8px"><div style="flex: 1; min-width: 0; background: #FFFFFF; border: 1px solid #E8A598; border-radius: 8px; padding: 8px 10px"><div style="font-size: 9px; color: #7A776E">Economics · Module 04</div><div style="font-size: 12px; font-weight: 600; margin: 2px 0">Price elasticity</div><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 10px; font-weight: 600; color: #B3261E">34% retained</span></div></div><div style="flex: 1; min-width: 0; background: #FFFFFF; border: 1px solid #E8A598; border-radius: 8px; padding: 8px 10px"><div style="font-size: 9px; color: #7A776E">Economics · Module 01</div><div style="font-size: 12px; font-weight: 600; margin: 2px 0">Opportunity cost</div><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 10px; font-weight: 600; color: #B3261E">41% retained</span></div></div><div style="flex: 1; min-width: 0; background: #FFFFFF; border: 1px solid #E8A598; border-radius: 8px; padding: 8px 10px"><div style="font-size: 9px; color: #7A776E">Micro · Module 03</div><div style="font-size: 12px; font-weight: 600; margin: 2px 0">Marginal utility</div><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 10px; font-weight: 600; color: #B3261E">48% retained</span></div></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div style="position: relative; margin: 0 -6%; height: 16px; background: linear-gradient(#E4E4E8, #B9B9BF 70%, #9C9CA2); border-radius: 2px 2px 14px 14px; box-shadow: 0 18px 30px -12px rgba(21,21,21,0.45)">
+<div style="position: absolute; top: 0; left: 50%; margin-left: -60px; width: 120px; height: 7px; background: linear-gradient(#A9A9AE, #C9C9CE); border-radius: 0 0 8px 8px"></div>
+</div>
+</div></div><div aria-hidden="true" style="position: absolute; z-index: 2; right: 16px; top: 18px; width: 232px; zoom: 0.56">
+
+<div style="position: absolute; left: -3px; top: 96px; width: 3px; height: 28px; background: #2C2C2E; border-radius: 2px 0 0 2px"></div>
+<div style="position: absolute; left: -3px; top: 136px; width: 3px; height: 48px; background: #2C2C2E; border-radius: 2px 0 0 2px"></div>
+<div style="position: absolute; right: -3px; top: 150px; width: 3px; height: 70px; background: #2C2C2E; border-radius: 0 2px 2px 0"></div>
+<div style="background: linear-gradient(135deg, #5A5A5E, #2C2C2E 40%, #48484C); border-radius: 46px; padding: 3px; box-shadow: 0 40px 70px -20px rgba(21,21,21,0.55)">
+<div style="background: #0B0B0C; border-radius: 43px; padding: 9px">
+<div style="background: #FFFFFF; border-radius: 35px; overflow: hidden; padding: 48px 16px 22px; position: relative; aspect-ratio: 9 / 19.5; box-sizing: border-box">
+<div style="position: absolute; top: 11px; left: 50%; margin-left: -42px; width: 84px; height: 24px; background: #0B0B0C; border-radius: 14px"></div>
+<div style="position: absolute; left: 0; right: 0; top: 46px; height: 388px; overflow: hidden"><div><div style="height: 388px; padding: 0 16px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; font-size: 10px; font-weight: 600; color: #7A776E; margin-bottom: 8px"><span>Introduction to Economics</span><span>1 of 12</span></div>
+<div style="font-size: 12px; font-weight: 600; line-height: 1.3; margin: 2px 0 10px">Demand for coffee rises, but supply stays the same. What happens to the price?</div>
+<div style="display: flex; flex-direction: column; gap: 5px"><div style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1.5px solid #DAD7CE; border-radius: 10px; padding: 6px 8px; font-size: 9.5px; color: #4A4A45"><span style="width: 12px; height: 12px; border-radius: 7px; border: 1.5px solid #CFCCC2; flex: 0 0 12px; box-sizing: border-box"></span>It stays the same</div><div style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1.5px solid #DAD7CE; border-radius: 10px; padding: 6px 8px; font-size: 9.5px; color: #4A4A45; animation: uf-h-sel 2.4s ease-out .6s 1 both"><span style="position: relative; width: 12px; height: 12px; border-radius: 7px; border: 1.5px solid #CFCCC2; flex: 0 0 12px; box-sizing: border-box"><span style="position: absolute; inset: -1.5px; border-radius: 7px; background: #DDEF6E; color: #151515; font-size: 8px; font-weight: 600; display: flex; align-items: center; justify-content: center; opacity: 0; animation: uf-h-on 2.4s ease-out .6s 1 both">✓</span></span>It goes up</div><div style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1.5px solid #DAD7CE; border-radius: 10px; padding: 6px 8px; font-size: 9.5px; color: #4A4A45"><span style="width: 12px; height: 12px; border-radius: 7px; border: 1.5px solid #CFCCC2; flex: 0 0 12px; box-sizing: border-box"></span>It goes down</div><div style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1.5px solid #DAD7CE; border-radius: 10px; padding: 6px 8px; font-size: 9.5px; color: #4A4A45"><span style="width: 12px; height: 12px; border-radius: 7px; border: 1.5px solid #CFCCC2; flex: 0 0 12px; box-sizing: border-box"></span>Supply rises to match</div></div>
+<div style="font-size: 9.5px; line-height: 1.4; margin-top: 8px; opacity: 0; animation: uf-h-fb 2.4s ease-out .6s 1 both"><b style="font-weight: 600">Correct.</b> More buyers compete for the same coffee. <u>Slide 9</u></div>
+<div style="display: flex; gap: 6px; margin-top: 12px"><span style="flex: 1; text-align: center; background: #E3E0D6; color: #7A776E; border-radius: 999px; padding: 7px 0; font-size: 10.5px; font-weight: 600; animation: uf-h-nx 2.4s ease-out .6s 1 both">Next</span></div>
+</div></div></div>
+<div style="position: absolute; bottom: 8px; left: 50%; margin-left: -50px; width: 100px; height: 4px; border-radius: 2px; background: #151515"></div>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section aria-labelledby="problem-h" style="max-width: 1240px; margin: 0 auto; padding: var(--section-gap) 20px 0">
+<p class="uf-label" style="margin-bottom: 16px">[01] The problem</p>
+<h2 id="problem-h" style="font-size: 32px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 28px">Students cram, pass, forget.</h2>
+<div class="uf-row uf-stat" style="padding: 16px 0 18px; border-top: 1px solid var(--ink)">
+<div class="uf-rv uf-rv1 uf-num" style="font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; white-space: nowrap"><span aria-hidden="true">2/3</span><span class="uf-sr">Two thirds</span></div>
+<p class="uf-rv uf-rv2" style="margin: 10px 0 0; font-size: 17px; line-height: 1.45; font-weight: 400; max-width: 45ch">of new material is forgotten within a day.</p>
+<p class="uf-rv uf-rv3" style="margin: 6px 0 0; font-size: 14px; line-height: 1.4; color: var(--pencil)">Ebbinghaus · Murre &amp; Dros, 2015</p>
+</div>
+<div class="uf-row uf-stat" style="padding: 16px 0 18px; border-top: 1px solid var(--ink)">
+<div class="uf-rv uf-rv1 uf-num" style="font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; white-space: nowrap"><span aria-hidden="true">84%</span><span class="uf-sr">84%</span></div>
+<p class="uf-rv uf-rv2" style="margin: 10px 0 0; font-size: 17px; line-height: 1.45; font-weight: 400; max-width: 45ch">of students study by rereading.</p>
+<p class="uf-rv uf-rv3" style="margin: 6px 0 0; font-size: 14px; line-height: 1.4; color: var(--pencil)">Karpicke et al., 2009</p>
+</div>
+<div class="uf-row uf-stat" style="padding: 16px 0 18px; border-top: 1px solid var(--ink)">
+<div class="uf-rv uf-rv1 uf-num" style="font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; white-space: nowrap"><span aria-hidden="true">−17%</span><span class="uf-sr">minus 17%</span></div>
+<p class="uf-rv uf-rv2" style="margin: 10px 0 0; font-size: 17px; line-height: 1.45; font-weight: 400; max-width: 45ch">lower exam scores after practising with ChatGPT than without it.</p>
+<p class="uf-rv uf-rv3" style="margin: 6px 0 0; font-size: 14px; line-height: 1.4; color: var(--pencil)">Bastani et al., 2025 · PNAS · high school</p>
+</div>
+<div style="border-top: 1px solid var(--ink); padding-top: 40px">
+<p style="margin: 0 0 8px; font-size: 16px; line-height: 1.5; color: var(--pencil)">Professors rarely have time to build learning science into every course.</p>
+<p style="margin: 0; font-size: 26px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 600"><span style="background: linear-gradient(transparent 60%, var(--lime) 60%)">Unforget does it for them.</span></p>
+</div>
+</section>
+
+<!-- 3 HOW IT WORKS (toggle, professors first) -->
+<section id="how" data-uf-how="1" aria-labelledby="how-h" style="max-width: 1240px; margin: 0 auto; padding: var(--section-gap) 20px 0">
+<div data-uf-how-pin style="position: {{howPos}}; top: {{howTop}}; background: var(--cream); z-index: 1">
+<p class="uf-label" style="margin-bottom: 16px">[02] How it works</p>
+<h2 id="how-h" style="font-size: 32px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 24px; min-height: 3.3em">{{heading}}</h2>
+<div role="tablist" aria-label="Show the steps for" onKeydown="{{tabKey}}" style="position: relative; display: flex; box-sizing: border-box; border: 2px solid var(--ink); border-radius: var(--r-pill); padding: 4px; background: var(--card-white)"><span aria-hidden="true" class="uf-pill" style="position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: var(--r-pill); background: var(--ink); transform: translateX({{pillX}})"></span><button type="button" role="tab" id="uf-tab-prof" class="uf-tab" aria-selected="{{isProfessors}}" aria-controls="uf-how-panel" tabindex="{{tiProf}}" onClick="{{showProfessors}}" style="position: relative; z-index: 1; border: 0; cursor: pointer; flex: 1; padding: 0 8px; min-height: 44px; border-radius: var(--r-pill); font-family: inherit; font-size: 15px; font-weight: 600; background: transparent; color: {{profLineText}}">For professors</button><button type="button" role="tab" id="uf-tab-stu" class="uf-tab" aria-selected="{{isStudents}}" aria-controls="uf-how-panel" tabindex="{{tiStu}}" onClick="{{showStudents}}" style="position: relative; z-index: 1; border: 0; cursor: pointer; flex: 1; padding: 0 8px; min-height: 44px; border-radius: var(--r-pill); font-family: inherit; font-size: 15px; font-weight: 600; background: transparent; color: {{stuLineText}}">For students</button></div>
+<div id="uf-how-panel" role="tabpanel" aria-labelledby="{{panelBy}}" style="margin-top: 24px">
+<div data-uf-track="1" class="uf-track" tabindex="0" role="group" aria-label="Steps. Scroll down or sideways for more." style="display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; position: relative; padding: 0 0 4px; overscroll-behavior-x: contain"><div role="group" aria-label="Step 1 of 3" style="flex: 0 0 calc(100% - 36px); scroll-snap-align: start; background: var(--card-white); border: 1px solid var(--rule); border-radius: var(--r-lg); padding: 16px 0 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; overflow: hidden"><div style="padding: 0 16px; display: flex; gap: 12px; align-items: flex-start">
+<div aria-hidden="true" class="uf-num" style="flex: 0 0 32px; font-size: 24px; font-weight: 600; letter-spacing: -0.9px; line-height: 1; color: var(--ink)">01</div>
+<div style="min-width: 0"><h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.3px; line-height: 1.15">{{t0}}</h3><p style="margin: 6px 0 0; font-size: 15px; color: var(--graphite); line-height: 1.5">{{d0}}</p></div>
+</div><div role="img" aria-label="{{alt0}}" style="margin-top: auto; position: relative; height: {{ih0}}; overflow: hidden; background: var(--lime-wash)"><div aria-hidden="true" style="display: {{fd0}}; position: absolute; left: 14px; right: 14px; top: 14px; bottom: 0; background: #FFFFFF; border-radius: 14px 14px 0 0; overflow: hidden; box-shadow: 0 0 0 1px rgba(21,21,21,.12), 0 30px 60px -30px rgba(21,21,21,.45)"><div style="height: 22px; background: #ECE9E1; border-bottom: 1px solid #DDD8CC; display: flex; align-items: center; gap: 5px; padding: 0 10px"><span style="width: 7px; height: 7px; border-radius: 4px; background: #E8695E"></span><span style="width: 7px; height: 7px; border-radius: 4px; background: #E9B84A"></span><span style="width: 7px; height: 7px; border-radius: 4px; background: #67B26F"></span></div></div><div aria-hidden="true" style="position: absolute; width: 640px; left: {{il0}}; top: {{it0}}; transform: scale({{isc0}}); transform-origin: 0 0; clip-path: {{icp0}}"><sc-if value="{{showP0}}" hint-placeholder-val="{{ true }}">
+<div style="background: #FFFFFF; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px rgba(21,21,21,.12), 0 30px 60px -30px rgba(21,21,21,.45)">
+<div style="height: 26px; background: #ECE9E1; border-bottom: 1px solid #DDD8CC; display: flex; align-items: center; gap: 5px; padding: 0 10px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #E8695E"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #E9B84A"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #63C15A"></span><span style="margin: 0 auto; width: 50%; height: 15px; background: #FFFFFF; border-radius: 5px; font-size: 8.5px; color: #6A675F; display: flex; align-items: center; justify-content: center">canvas.youruniversity.be/courses/econ-101</span></div>
+<div style="display: flex; height: 400px; font-family: inherit; color: #2D3B45; text-align: left">
+<div style="width: 44px; flex: 0 0 44px; background: #394B58; padding-top: 12px"><div style="width: 22px; height: 22px; border-radius: 6px; background: rgba(255,255,255,.25); margin: 0 auto 10px"></div><div style="width: 22px; height: 22px; border-radius: 6px; background: rgba(255,255,255,.12); margin: 0 auto 10px"></div><div style="width: 22px; height: 22px; border-radius: 6px; background: rgba(255,255,255,.12); margin: 0 auto 10px"></div><div style="width: 22px; height: 22px; border-radius: 6px; background: rgba(255,255,255,.12); margin: 0 auto 10px"></div><div style="width: 22px; height: 22px; border-radius: 6px; background: rgba(255,255,255,.12); margin: 0 auto 10px"></div></div>
+<div style="width: 118px; flex: 0 0 118px; border-right: 1px solid #E2E6EA; padding-top: 10px; background: #FFFFFF"><div style="font-size: 8.5px; color: #6B7780; padding: 0 10px 8px">ECON-101 · Fall 2026</div><div style="padding: 5px 10px; font-size: 10px; border-left: 3px solid transparent; color: #2D5BA8;">Home</div><div style="padding: 5px 10px; font-size: 10px; border-left: 3px solid transparent; color: #2D5BA8;">Announcements</div><div style="padding: 5px 10px; font-size: 10px; border-left: 3px solid transparent; color: #2D5BA8;">Modules</div><div style="padding: 5px 10px; font-size: 10px; border-left: 3px solid transparent; color: #2D5BA8;">Assignments</div><div style="padding: 5px 10px; font-size: 10px; border-left: 3px solid transparent; color: #2D5BA8;">Grades</div><div style="padding: 5px 10px; font-size: 10px; border-left: 3px solid transparent; color: #2D5BA8;">People</div><div style="padding: 5px 10px; font-size: 10px; border-left: 3px solid #151515; font-weight: 600; background: #F4F6F8;">Unforget</div></div>
+<div style="flex: 1; min-width: 0; padding: 10px 14px 14px; background: #FFFFFF; display: flex; flex-direction: column"><div style="font-size: 9px; color: #2D5BA8; margin-bottom: 8px">ECON-101 › Unforget</div><div style="flex: 1; min-height: 0"><div style="background: #F4F1E8; border: 1px solid #E2DDD1; border-radius: 10px; padding: 12px 14px; height: 100%; box-sizing: border-box; font-family: 'Instrument Sans', sans-serif; color: #151515">
+<div style="display: flex; justify-content: space-between; align-items: center"><div style="font-weight: 600; font-size: 12px"><span style="background: #DDEF6E; padding: 0 3px; border-radius: 4px">un</span>forget</div><span style="font-size: 8.5px; font-weight: 600; background: #DFF3E3; color: #2E7D4F; border: 1px solid #DFF3E3; border-radius: 999px; padding: 1px 7px; white-space: nowrap">✓ Connected to this course</span></div>
+<div style="font-size: 17px; font-weight: 600; letter-spacing: -0.4px; margin: 8px 0 2px">Introduction to Economics</div>
+<div style="font-size: 9px; color: #4A4A45">Lectures come in from Canvas Modules automatically. Students open Unforget from this menu, no extra accounts.</div>
+<div style="display: flex; gap: 6px; margin: 10px 0 8px"><div style="flex: 1; background: #FDFCF8; border: 1px solid #ECE8DE; border-radius: 8px; padding: 6px 8px"><div style="font-size: 13px; font-weight: 600">12</div><div style="font-size: 8px; color: #6A675F">lectures imported</div></div><div style="flex: 1; background: #FDFCF8; border: 1px solid #ECE8DE; border-radius: 8px; padding: 6px 8px"><div style="font-size: 13px; font-weight: 600">52</div><div style="font-size: 8px; color: #6A675F">students joined</div></div><div style="flex: 1; background: #FDFCF8; border: 1px solid #ECE8DE; border-radius: 8px; padding: 6px 8px"><div style="font-size: 13px; font-weight: 600">1</div><div style="font-size: 8px; color: #6A675F">module to review</div></div></div>
+<div style="background: #FDFCF8; border: 1px solid #ECE8DE; border-radius: 10px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-top: 1px solid #EFEBE2; font-size: 10px"><span style="color: #6A675F; width: 12px">1</span><span style="flex: 1">Scarcity and opportunity cost</span><span style="font-size: 8.5px; font-weight: 600; background: #DFF3E3; color: #2E7D4F; border: 1px solid #DFF3E3; border-radius: 999px; padding: 1px 7px; white-space: nowrap">Live</span></div><div style="display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-top: 1px solid #EFEBE2; font-size: 10px"><span style="color: #6A675F; width: 12px">2</span><span style="flex: 1">Markets and prices</span><span style="font-size: 8.5px; font-weight: 600; background: #DFF3E3; color: #2E7D4F; border: 1px solid #DFF3E3; border-radius: 999px; padding: 1px 7px; white-space: nowrap">Live</span></div><div style="display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-top: 1px solid #EFEBE2; font-size: 10px"><span style="color: #6A675F; width: 12px">3</span><span style="flex: 1">Supply and demand</span><span style="font-size: 8.5px; font-weight: 600; background: #DDEF6E; color: #151515; border: 1px solid #DDEF6E; border-radius: 999px; padding: 1px 7px; white-space: nowrap">Ready to review</span></div><div style="display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-top: 1px solid #EFEBE2; font-size: 10px"><span style="color: #6A675F; width: 12px">4</span><span style="flex: 1">Elasticity</span><span style="font-size: 8.5px; color: #6A675F">Class Mon 23 Nov</span></div></div></div></div></div>
+</div></div>
+
+</sc-if><sc-if value="{{showS0}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px rgba(21,21,21,.12), 0 30px 60px -30px rgba(21,21,21,.45)">
+<div style="height: 26px; background: #ECE9E1; border-bottom: 1px solid #DDD8CC; display: flex; align-items: center; gap: 5px; padding: 0 10px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #E8695E"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #E9B84A"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #63C15A"></span><span style="margin: 0 auto; width: 44%; height: 15px; background: #FFFFFF; border-radius: 5px; font-size: 8.5px; color: #6A675F; display: flex; align-items: center; justify-content: center">unforget.app</span></div>
+<div style="height: 400px; background: #F4F1E8; font-family: 'Instrument Sans', sans-serif; color: #151515; text-align: left; position: relative; overflow: hidden; padding: 12px 40px 0"><div style="display: flex; justify-content: space-between; font-size: 9.5px"><span>✕ Exit</span><span style="color: #6A675F">New practice · Introduction to Economics</span></div>
+<div style="font-size: 8px; letter-spacing: 1px; color: #6A675F; margin: 10px 0 4px">QUESTION 6 OF 12 · UNDERSTAND</div>
+<div style="height: 4px; border-radius: 2px; background: #E2DDD1"><div style="width: 50%; height: 4px; border-radius: 2px; background: #151515"></div></div>
+<div style="font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -0.3px; margin: 14px 0 12px">Compare: what causes a <span style="background: linear-gradient(transparent 60%, #DDEF6E 60%)">movement along</span> the demand curve, and what causes a <span style="background: linear-gradient(transparent 60%, #DDEF6E 60%)">shift</span> of it?</div>
+<div style="display: flex; gap: 12px"><div style="flex: 1; background: #FDFCF8; border: 1.5px solid #2E7D4F; border-radius: 14px; padding: 12px 14px; box-shadow: 0 8px 20px -14px rgba(21,21,21,.3)">
+<div style="font-size: 12px; font-weight: 600; margin-bottom: 7px">Movement along the curve</div>
+<div style="background: #F1EDE3; border-radius: 8px; padding: 7px 9px; font-size: 10.5px; line-height: 1.4">A change in the price of the coffee itself.</div>
+<div style="display: flex; align-items: center; gap: 5px; margin: 9px 0 3px; font-size: 11.5px; font-weight: 600; color: #2E7D4F">✓ Correct</div>
+<div style="font-size: 10px; line-height: 1.45; color: #3E3B35">Only the good's own price moves you along the same curve.</div></div><div style="flex: 1; background: #FDFCF8; border: 1.5px solid #B3261E; border-radius: 14px; padding: 12px 14px; box-shadow: 0 8px 20px -14px rgba(21,21,21,.3)">
+<div style="font-size: 12px; font-weight: 600; margin-bottom: 7px">Shift of the curve</div>
+<div style="background: #F1EDE3; border-radius: 8px; padding: 7px 9px; font-size: 10.5px; line-height: 1.4">Any change in price.</div>
+<div style="display: flex; align-items: center; gap: 5px; margin: 9px 0 3px; font-size: 11.5px; font-weight: 600; color: #B3261E">✕ Not quite</div>
+<div style="font-size: 10px; line-height: 1.45; color: #3E3B35">A shift comes from other factors: income, tastes, or the price of tea.</div></div></div>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px"><span style="display: flex; align-items: center; gap: 10px; font-size: 9px"><span><span style="font-size: 7.5px; letter-spacing: 0.8px; color: #6A675F">SOURCE</span> Lecture 3, slides 6-7</span><span style="display: flex; align-items: center; gap: 5px; border: 1px solid #E2DDD1; background: #FFFFFF; border-radius: 999px; padding: 3px 9px 3px 3px"><span style="width: 14px; height: 14px; border-radius: 7px; background: #DDEF6E"></span>Go deeper with your tutor</span></span><span style="background: #151515; color: #FAF9F4; border-radius: 999px; padding: 7px 16px; font-size: 10.5px; font-weight: 600">Next →</span></div></div></div>
+</sc-if></div></div></div><div role="group" aria-label="Step 2 of 3" style="flex: 0 0 calc(100% - 36px); scroll-snap-align: start; background: var(--card-white); border: 1px solid var(--rule); border-radius: var(--r-lg); padding: 16px 0 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; overflow: hidden"><div style="padding: 0 16px; display: flex; gap: 12px; align-items: flex-start">
+<div aria-hidden="true" class="uf-num" style="flex: 0 0 32px; font-size: 24px; font-weight: 600; letter-spacing: -0.9px; line-height: 1; color: var(--ink)">02</div>
+<div style="min-width: 0"><h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.3px; line-height: 1.15">{{t1}}</h3><p style="margin: 6px 0 0; font-size: 15px; color: var(--graphite); line-height: 1.5">{{d1}}</p></div>
+</div><div role="img" aria-label="{{alt1}}" style="margin-top: auto; position: relative; height: {{ih1}}; overflow: hidden; background: var(--lime-wash)"><div aria-hidden="true" style="display: {{fd1}}; position: absolute; left: 14px; right: 14px; top: 14px; bottom: 0; background: #FFFFFF; border-radius: 14px 14px 0 0; overflow: hidden; box-shadow: 0 0 0 1px rgba(21,21,21,.12), 0 30px 60px -30px rgba(21,21,21,.45)"><div style="height: 22px; background: #ECE9E1; border-bottom: 1px solid #DDD8CC; display: flex; align-items: center; gap: 5px; padding: 0 10px"><span style="width: 7px; height: 7px; border-radius: 4px; background: #E8695E"></span><span style="width: 7px; height: 7px; border-radius: 4px; background: #E9B84A"></span><span style="width: 7px; height: 7px; border-radius: 4px; background: #67B26F"></span></div><sc-if value="{{nat1}}"><div style="padding: 10px 12px 0; display: flex; flex-direction: column; gap: 6px; color: #151515; font-family: inherit"><div style="display: flex; align-items: center; gap: 8px; margin-bottom: 2px"><div style="flex: 1; min-width: 0"><div style="font-size: 13px; font-weight: 600; letter-spacing: -0.2px">Supply and demand</div><div style="font-size: 9.5px; color: #6A675F">Concepts · 9</div></div><span style="position: relative; flex: none; font-size: 10.5px; font-weight: 600; background: #151515; color: #FAF9F4; border-radius: 999px; padding: 6px 11px">✓ Approve module<svg width="16" height="16" viewBox="0 0 24 24" style="position: absolute; right: 4px; bottom: -11px" aria-hidden="true"><path d="M5 3l14 7-6 2-3 6z" fill="#FFFFFF" stroke="#151515" stroke-width="1.6" stroke-linejoin="round"></path></svg></span></div><div style="display: flex; align-items: center; gap: 8px; padding: 7px 10px; background: #FFFFFF; border: 1px solid #ECE8DE; border-radius: 9px"><span style="flex: none; width: 13px; font-size: 9.5px; color: #6A675F">01</span><div style="flex: 1; min-width: 0"><div style="font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Law of demand</div><div style="font-size: 9.5px; color: #6A675F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px">As price rises, the quantity demanded falls.</div></div><span style="flex: none; font-size: 10px; font-weight: 600; border-radius: 999px; padding: 3px 8px; background: #DDEF6E; border: 1px solid #DDEF6E">Must know ▾</span></div><div style="display: flex; align-items: center; gap: 8px; padding: 7px 10px; background: #FFFFFF; border: 1px solid #ECE8DE; border-radius: 9px"><span style="flex: none; width: 13px; font-size: 9.5px; color: #6A675F">02</span><div style="flex: 1; min-width: 0"><div style="font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Shifts vs movements along the curve</div><div style="font-size: 9.5px; color: #6A675F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px">Price moves along the curve; other factors shift it.</div></div><span style="flex: none; font-size: 10px; font-weight: 600; border-radius: 999px; padding: 3px 8px; background: #DDEF6E; border: 1px solid #DDEF6E">Must know ▾</span></div><div style="display: flex; align-items: center; gap: 8px; padding: 7px 10px; background: #FFFFFF; border: 1px solid #ECE8DE; border-radius: 9px"><span style="flex: none; width: 13px; font-size: 9.5px; color: #6A675F">03</span><div style="flex: 1; min-width: 0"><div style="font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Market equilibrium</div><div style="font-size: 9.5px; color: #6A675F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px">Where supply meets demand.</div></div><span style="flex: none; font-size: 10px; font-weight: 600; border-radius: 999px; padding: 3px 8px; background: #DDEF6E; border: 1px solid #DDEF6E">Must know ▾</span></div></div></sc-if></div><div aria-hidden="true" style="position: absolute; width: 640px; left: {{il1}}; top: {{it1}}; transform: scale({{isc1}}); transform-origin: 0 0; clip-path: {{icp1}}"><sc-if value="{{showP1}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px rgba(21,21,21,.12), 0 30px 60px -30px rgba(21,21,21,.45)">
+<div style="height: 26px; background: #ECE9E1; border-bottom: 1px solid #DDD8CC; display: flex; align-items: center; gap: 5px; padding: 0 10px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #E8695E"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #E9B84A"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #63C15A"></span><span style="margin: 0 auto; width: 44%; height: 15px; background: #FFFFFF; border-radius: 5px; font-size: 8.5px; color: #6A675F; display: flex; align-items: center; justify-content: center">teach.unforget.app</span></div>
+<div style="display: flex; height: 400px; background: #F4F1E8; font-family: 'Instrument Sans', sans-serif; color: #151515; text-align: left">
+<div style="width: 116px; flex: 0 0 116px; border-right: 1px solid #E6E1D5; padding: 14px 8px; display: flex; flex-direction: column; gap: 2px; font-size: 10.5px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; margin: 0 4px 12px"><div style="font-weight: 600; font-size: 12px; letter-spacing: -0.2px"><span style="background: #DDEF6E; padding: 0 3px; border-radius: 4px">un</span>forget</div><span style="font-size: 6.5px; letter-spacing: 0.8px; color: #6A675F">TEACHER</span></div><div style="display: flex; align-items: center; gap: 7px; padding: 6px 9px; border-radius: 8px; "><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Home</div><div style="display: flex; align-items: center; gap: 7px; padding: 6px 9px; border-radius: 8px; background: #ECE8DE;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16M8 4v16M12 4v16M16 4l4 16"></path></svg>Courses</div><div style="display: flex; align-items: center; gap: 7px; padding: 6px 9px; border-radius: 8px; "><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c2 .5 3 2 3 5"></path></svg>Groups</div><div style="display: flex; align-items: center; gap: 7px; padding: 6px 9px; border-radius: 8px; "><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"></path></svg>Guide</div><div style="display: flex; align-items: center; gap: 7px; padding: 6px 9px; border-radius: 8px; "><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"></path></svg>Settings</div></div>
+<div style="flex: 1; min-width: 0; padding: 16px 20px; overflow: hidden"><div style="display: flex; justify-content: space-between; align-items: flex-start"><div><div style="font-size: 9px; color: #6A675F">Introduction to Economics › Module 3</div>
+<div style="font-size: 19px; font-weight: 600; letter-spacing: -0.4px; margin: 3px 0 4px">Supply and demand</div>
+<div style="display: flex; gap: 6px; align-items: center"><span style="font-size: 8.5px; font-weight: 600; background: #DDEF6E; color: #151515; border: 1px solid #DDEF6E; border-radius: 999px; padding: 1px 7px; white-space: nowrap">Ready to review</span><span style="font-size: 9px; color: #6A675F">Class Mon 16 Nov · about 6 minutes to review</span></div></div>
+<span style="font-size: 9.5px; font-weight: 600; background: #151515; color: #FAF9F4; border-radius: 999px; padding: 5px 12px; white-space: nowrap">✓ Approve module</span></div>
+<div style="font-size: 8.5px; color: #6A675F; margin-top: 12px">03</div><div style="font-size: 12.5px; font-weight: 600; margin: 1px 0 6px">Concepts · 9</div>
+
+<div style="background: #FDFCF8; border: 1px solid #ECE8DE; border-radius: 12px; box-shadow: 0 1px 2px rgba(21,21,21,.04), 0 8px 20px -12px rgba(21,21,21,.22); overflow: hidden"><div style="padding: 9px 12px;  background: #FFFFFF;"><div style="display: flex; align-items: center; gap: 10px"><span style="font-size: 9.5px; color: #6A675F; width: 14px; flex: 0 0 14px">01</span><div style="flex: 1; min-width: 0"><div style="display: flex; gap: 6px; align-items: center; font-size: 10.5px; font-weight: 600; white-space: nowrap">Law of demand</div><div style="font-size: 9px; color: #5A5750; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">As price rises, the quantity demanded falls. · Slides 4-5</div></div><span style="font-size: 11px; color: #6A675F; width: 10px">⌄</span><span style="display: inline-block; width: 78px; text-align: center; font-size: 9px; font-weight: 600; border-radius: 999px; padding: 3px 0; flex: 0 0 78px; background: #DDEF6E; border: 1px solid #DDEF6E">Must know ▾</span></div><div style="margin: 8px 0 0 24px; padding: 4px 10px 2px; background: #F7F4EC; border-radius: 8px"><div style="font-size: 8.5px; color: #6A675F; padding: 3px 0 4px">6 claims · each becomes questions at three depths</div><div style="display: flex; gap: 8px; align-items: baseline; padding: 3px 0; border-top: 1px dashed #E6E1D5"><span style="font-size: 7.5px; letter-spacing: 0.8px; color: #6A675F; width: 66px; flex: 0 0 66px">DEFINITION</span><span style="flex: 1; font-size: 9px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Ceteris paribus, quantity demanded is inversely related to price (dQ/dP &lt; 0).</span></div><div style="display: flex; gap: 8px; align-items: baseline; padding: 3px 0; border-top: 1px dashed #E6E1D5"><span style="font-size: 7.5px; letter-spacing: 0.8px; color: #6A675F; width: 66px; flex: 0 0 66px">ASSUMPTION</span><span style="flex: 1; font-size: 9px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Income, preferences, expectations and related-goods prices held constant.</span></div><div style="display: flex; gap: 8px; align-items: baseline; padding: 3px 0; border-top: 1px dashed #E6E1D5"><span style="font-size: 7.5px; letter-spacing: 0.8px; color: #6A675F; width: 66px; flex: 0 0 66px">MECHANISM</span><span style="flex: 1; font-size: 9px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Substitution effect: a higher relative price shifts demand to substitutes.</span></div><div style="display: flex; gap: 8px; align-items: baseline; padding: 3px 0; border-top: 1px dashed #E6E1D5"><span style="font-size: 7.5px; letter-spacing: 0.8px; color: #6A675F; width: 66px; flex: 0 0 66px">MECHANISM</span><span style="flex: 1; font-size: 9px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Income effect: lower real income reduces demand further for normal goods.</span></div><div style="display: flex; gap: 8px; align-items: baseline; padding: 3px 0; border-top: 1px dashed #E6E1D5"><span style="font-size: 7.5px; letter-spacing: 0.8px; color: #6A675F; width: 66px; flex: 0 0 66px">APPLICATION</span><span style="flex: 1; font-size: 9px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Elasticity shows how strongly Qd responds, which shapes pricing decisions.</span></div><div style="display: flex; gap: 8px; align-items: baseline; padding: 3px 0; border-top: 1px dashed #E6E1D5"><span style="font-size: 7.5px; letter-spacing: 0.8px; color: #6A675F; width: 66px; flex: 0 0 66px">EXCEPTION</span><span style="flex: 1; font-size: 9px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Giffen goods: a strong income effect outweighs substitution, so Qd rises.</span></div><div style="display: flex; gap: 14px; align-items: center; padding: 6px 0 4px; border-top: 1px solid #E6E1D5; font-size: 8.5px; font-weight: 600"><span>✎ Edit claims</span><span>+ Add claim</span><span style="margin-left: auto; color: #B3261E">Delete concept</span></div></div></div><div style="padding: 9px 12px; border-top: 1px solid #EFEBE2; "><div style="display: flex; align-items: center; gap: 10px"><span style="font-size: 9.5px; color: #6A675F; width: 14px; flex: 0 0 14px">02</span><div style="flex: 1; min-width: 0"><div style="display: flex; gap: 6px; align-items: center; font-size: 10.5px; font-weight: 600; white-space: nowrap">Shifts vs movements along the curve<span style="font-size: 8.5px; font-weight: 600; background: #FFFFFF; color: #B3261E; border: 1px solid #E8A598; border-radius: 999px; padding: 1px 7px; white-space: nowrap">To check</span></div><div style="font-size: 9px; color: #5A5750; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Price moves along the curve; other factors shift it. · Slides 6-7</div></div><span style="font-size: 11px; color: #6A675F; width: 10px">›</span><span style="display: inline-block; width: 78px; text-align: center; font-size: 9px; font-weight: 600; border-radius: 999px; padding: 3px 0; flex: 0 0 78px; background: #DDEF6E; border: 1px solid #DDEF6E">Must know ▾</span></div></div></div></div></div></div>
+</sc-if><sc-if value="{{showS1}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px rgba(21,21,21,.12), 0 30px 60px -30px rgba(21,21,21,.45)">
+<div style="height: 26px; background: #ECE9E1; border-bottom: 1px solid #DDD8CC; display: flex; align-items: center; gap: 5px; padding: 0 10px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #E8695E"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #E9B84A"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #63C15A"></span><span style="margin: 0 auto; width: 44%; height: 15px; background: #FFFFFF; border-radius: 5px; font-size: 8.5px; color: #6A675F; display: flex; align-items: center; justify-content: center">unforget.app</span></div>
+<div style="height: 400px; background: #F4F1E8; font-family: 'Instrument Sans', sans-serif; color: #151515; text-align: left; position: relative; overflow: hidden; padding: 12px 40px 0"><div style="display: flex; justify-content: space-between; font-size: 9.5px"><span>✕ Exit</span><span style="color: #6A675F">New practice · Introduction to Economics</span></div>
+<div style="font-size: 8px; letter-spacing: 1px; color: #6A675F; margin: 10px 0 4px">QUESTION 6 OF 12 · UNDERSTAND</div>
+<div style="height: 4px; border-radius: 2px; background: #E2DDD1"><div style="width: 50%; height: 4px; border-radius: 2px; background: #151515"></div></div>
+<div style="font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -0.3px; margin: 14px 0 12px">Compare: what causes a <span style="background: linear-gradient(transparent 60%, #DDEF6E 60%)">movement along</span> the demand curve, and what causes a <span style="background: linear-gradient(transparent 60%, #DDEF6E 60%)">shift</span> of it?</div>
+<div style="display: flex; gap: 12px"><div style="flex: 1; background: #FDFCF8; border: 1.5px solid #2E7D4F; border-radius: 14px; padding: 12px 14px; box-shadow: 0 8px 20px -14px rgba(21,21,21,.3)">
+<div style="font-size: 12px; font-weight: 600; margin-bottom: 7px">Movement along the curve</div>
+<div style="background: #F1EDE3; border-radius: 8px; padding: 7px 9px; font-size: 10.5px; line-height: 1.4">A change in the price of the coffee itself.</div>
+<div style="display: flex; align-items: center; gap: 5px; margin: 9px 0 3px; font-size: 11.5px; font-weight: 600; color: #2E7D4F">✓ Correct</div>
+<div style="font-size: 10px; line-height: 1.45; color: #3E3B35">Only the good's own price moves you along the same curve.</div></div><div style="flex: 1; background: #FDFCF8; border: 1.5px solid #B3261E; border-radius: 14px; padding: 12px 14px; box-shadow: 0 8px 20px -14px rgba(21,21,21,.3)">
+<div style="font-size: 12px; font-weight: 600; margin-bottom: 7px">Shift of the curve</div>
+<div style="background: #F1EDE3; border-radius: 8px; padding: 7px 9px; font-size: 10.5px; line-height: 1.4">Any change in price.</div>
+<div style="display: flex; align-items: center; gap: 5px; margin: 9px 0 3px; font-size: 11.5px; font-weight: 600; color: #B3261E">✕ Not quite</div>
+<div style="font-size: 10px; line-height: 1.45; color: #3E3B35">A shift comes from other factors: income, tastes, or the price of tea.</div></div></div>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px"><span style="display: flex; align-items: center; gap: 10px; font-size: 9px"><span><span style="font-size: 7.5px; letter-spacing: 0.8px; color: #6A675F">SOURCE</span> Lecture 3, slides 6-7</span><span style="display: flex; align-items: center; gap: 5px; border: 1px solid #E2DDD1; background: #FFFFFF; border-radius: 999px; padding: 3px 9px 3px 3px"><span style="width: 14px; height: 14px; border-radius: 7px; background: #DDEF6E"></span>Go deeper with your tutor</span></span><span style="background: #151515; color: #FAF9F4; border-radius: 999px; padding: 7px 16px; font-size: 10.5px; font-weight: 600">Next →</span></div><div style="position: absolute; inset: 0; background: rgba(21,21,21,.25)"></div>
+<div style="position: absolute; top: 10px; right: 10px; bottom: 10px; width: 50%; background: #FDFCF8; border-radius: 16px; box-shadow: 0 20px 40px -16px rgba(0,0,0,.45); display: flex; flex-direction: column; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid #E6E1D5"><span style="width: 22px; height: 22px; border-radius: 11px; background: #DDEF6E"></span><div style="flex: 1"><div style="font-size: 11px; font-weight: 600">Your tutor <span style="font-size: 8px; font-weight: 600; background: #DDEF6E; border-radius: 999px; padding: 1px 6px">AI TUTOR</span></div><div style="font-size: 8px; color: #6A675F">About question 6 · Shift of the curve</div></div><span style="font-size: 12px">×</span></div>
+<div style="flex: 1; padding: 10px; display: flex; flex-direction: column; gap: 8px; overflow: hidden">
+<div style="align-self: flex-end; max-width: 88%; background: #151515; color: #FAF9F4; border-radius: 12px; padding: 7px 9px; font-size: 9.5px; line-height: 1.4">Why would the price of tea shift the demand for coffee?</div>
+<div style="max-width: 96%; background: #F4F1E8; border-radius: 12px; padding: 8px 9px; font-size: 9.5px; line-height: 1.45">Tea and coffee are substitutes: they meet the same need. When tea gets more expensive, some tea drinkers switch, so <b style="font-weight: 600">more coffee is demanded at every price</b>. The whole curve shifts right, from D₁ to D₂.<br><br>At the old price there is now excess demand, so the market settles at a <b style="font-weight: 600">higher price and a higher quantity</b>. Economists capture this link with cross-price elasticity, which is positive for substitutes.<br><br><b style="font-weight: 600">Quick check:</b> what happens to coffee demand if milk gets more expensive?<br><br><span style="color: #6A675F">Source: Lecture 3, slides 7-8 (Shifts in demand)</span></div></div>
+<div style="margin: 0 10px 10px; border: 1px solid #E2DDD1; background: #F4F1E8; border-radius: 999px; padding: 6px 10px; font-size: 9px; color: #6A675F; display: flex; justify-content: space-between; align-items: center">Ask about this question<span style="width: 16px; height: 16px; border-radius: 8px; background: #8F8B82; color: #fff; font-size: 9px; display: flex; align-items: center; justify-content: center">↑</span></div></div></div></div>
+</sc-if></div></div></div><div role="group" aria-label="Step 3 of 3" style="flex: 0 0 calc(100% - 36px); scroll-snap-align: start; background: var(--card-white); border: 1px solid var(--rule); border-radius: var(--r-lg); padding: 16px 0 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; overflow: hidden"><div style="padding: 0 16px; display: flex; gap: 12px; align-items: flex-start">
+<div aria-hidden="true" class="uf-num" style="flex: 0 0 32px; font-size: 24px; font-weight: 600; letter-spacing: -0.9px; line-height: 1; color: var(--ink)">03</div>
+<div style="min-width: 0"><h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.3px; line-height: 1.15">{{t2}}</h3><p style="margin: 6px 0 0; font-size: 15px; color: var(--graphite); line-height: 1.5">{{d2}}</p></div>
+</div><div role="img" aria-label="{{alt2}}" style="margin-top: auto; position: relative; height: {{ih2}}; overflow: hidden; background: var(--lime-wash)"><div aria-hidden="true" style="display: {{fd2}}; position: absolute; left: 14px; right: 14px; top: 14px; bottom: 0; background: #FFFFFF; border-radius: 14px 14px 0 0; overflow: hidden; box-shadow: 0 0 0 1px rgba(21,21,21,.12), 0 30px 60px -30px rgba(21,21,21,.45)"><div style="height: 22px; background: #ECE9E1; border-bottom: 1px solid #DDD8CC; display: flex; align-items: center; gap: 5px; padding: 0 10px"><span style="width: 7px; height: 7px; border-radius: 4px; background: #E8695E"></span><span style="width: 7px; height: 7px; border-radius: 4px; background: #E9B84A"></span><span style="width: 7px; height: 7px; border-radius: 4px; background: #67B26F"></span></div></div><div aria-hidden="true" style="position: absolute; width: 640px; left: {{il2}}; top: {{it2}}; transform: scale({{isc2}}); transform-origin: 0 0; clip-path: {{icp2}}"><sc-if value="{{showP2}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px rgba(21,21,21,.12), 0 30px 60px -30px rgba(21,21,21,.45)">
+<div style="height: 26px; background: #ECE9E1; border-bottom: 1px solid #DDD8CC; display: flex; align-items: center; gap: 5px; padding: 0 10px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #E8695E"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #E9B84A"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #63C15A"></span><span style="margin: 0 auto; width: 44%; height: 15px; background: #FFFFFF; border-radius: 5px; font-size: 8.5px; color: #6A675F; display: flex; align-items: center; justify-content: center">teach.unforget.app</span></div>
+<div style="display: flex; height: 400px; background: #F4F1E8; font-family: 'Instrument Sans', sans-serif; color: #151515; text-align: left">
+<div style="width: 116px; flex: 0 0 116px; border-right: 1px solid #E6E1D5; padding: 14px 8px; display: flex; flex-direction: column; gap: 2px; font-size: 10.5px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; margin: 0 4px 12px"><div style="font-weight: 600; font-size: 12px; letter-spacing: -0.2px"><span style="background: #DDEF6E; padding: 0 3px; border-radius: 4px">un</span>forget</div><span style="font-size: 6.5px; letter-spacing: 0.8px; color: #6A675F">TEACHER</span></div><div style="display: flex; align-items: center; gap: 7px; padding: 6px 9px; border-radius: 8px; "><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Home</div><div style="display: flex; align-items: center; gap: 7px; padding: 6px 9px; border-radius: 8px; "><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16M8 4v16M12 4v16M16 4l4 16"></path></svg>Courses</div><div style="display: flex; align-items: center; gap: 7px; padding: 6px 9px; border-radius: 8px; background: #ECE8DE;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c2 .5 3 2 3 5"></path></svg>Groups</div><div style="display: flex; align-items: center; gap: 7px; padding: 6px 9px; border-radius: 8px; "><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"></path></svg>Guide</div><div style="display: flex; align-items: center; gap: 7px; padding: 6px 9px; border-radius: 8px; "><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"></path></svg>Settings</div></div>
+<div style="flex: 1; min-width: 0; padding: 16px 20px; overflow: hidden"><div style="font-size: 9px; color: #6A675F">Groups › Economics · Group A</div>
+<div style="font-size: 19px; font-weight: 600; letter-spacing: -0.4px; margin: 3px 0 1px">Economics · Group A</div>
+<div style="font-size: 9.5px; color: #6A675F">52 students · Introduction to Economics</div>
+<div style="font-size: 8.5px; color: #6A675F; margin-top: 12px">01</div><div style="font-size: 12.5px; font-weight: 600; margin: 1px 0 6px">This week</div>
+<div style="background: #FDFCF8; border: 1px solid #ECE8DE; border-radius: 12px; box-shadow: 0 1px 2px rgba(21,21,21,.04), 0 8px 20px -12px rgba(21,21,21,.22); "><div style="display: flex"><div style="flex: 1; padding: 8px 10px; "><div style="font-size: 15px; font-weight: 600">41 of 52</div><div style="font-size: 8.5px; color: #4A4A45">practised this week</div></div><div style="flex: 1; padding: 8px 10px; border-left: 1px solid #EFEBE2"><div style="font-size: 15px; font-weight: 600"><span style="background: #DDEF6E; padding: 0 3px; border-radius: 3px">74%</span></div><div style="font-size: 8.5px; color: #4A4A45">of must-know concepts retained</div></div><div style="flex: 1; padding: 8px 10px; border-left: 1px solid #EFEBE2"><div style="font-size: 15px; font-weight: 600">3</div><div style="font-size: 8.5px; color: #4A4A45">concepts fading</div></div></div></div>
+<div style="font-size: 8.5px; color: #6A675F; margin-top: 12px">02</div><div style="font-size: 12.5px; font-weight: 600; margin: 1px 0 6px">Concepts to revisit</div>
+<div style="background: #FDFCF8; border: 1px solid #ECE8DE; border-radius: 12px; box-shadow: 0 1px 2px rgba(21,21,21,.04), 0 8px 20px -12px rgba(21,21,21,.22); overflow: hidden"><div style="display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-top: 1px solid #EFEBE2"><div style="flex: 1; min-width: 0"><div style="font-size: 10px; font-weight: 600">Price elasticity of demand</div><div style="font-size: 8.5px; color: #6A675F">Module 4 · Must know</div></div><div style="width: 90px; height: 5px; background: #ECE8DE; border-radius: 3px"><div style="width: 34%; height: 5px; background: #B3261E; border-radius: 3px"></div></div><span style="font-size: 9.5px; font-weight: 600; color: #B3261E; width: 28px; text-align: right">34%</span></div><div style="display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-top: 1px solid #EFEBE2"><div style="flex: 1; min-width: 0"><div style="font-size: 10px; font-weight: 600">Opportunity cost</div><div style="font-size: 8.5px; color: #6A675F">Module 1 · Must know</div></div><div style="width: 90px; height: 5px; background: #ECE8DE; border-radius: 3px"><div style="width: 41%; height: 5px; background: #B3261E; border-radius: 3px"></div></div><span style="font-size: 9.5px; font-weight: 600; color: #B3261E; width: 28px; text-align: right">41%</span></div><div style="display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-top: 1px solid #EFEBE2"><div style="flex: 1; min-width: 0"><div style="font-size: 10px; font-weight: 600">Consumer surplus</div><div style="font-size: 8.5px; color: #6A675F">Module 5 · Good to know</div></div><div style="width: 90px; height: 5px; background: #ECE8DE; border-radius: 3px"><div style="width: 58%; height: 5px; background: #C27A06; border-radius: 3px"></div></div><span style="font-size: 9.5px; font-weight: 600; color: #C27A06; width: 28px; text-align: right">58%</span></div><div style="display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-top: 1px solid #EFEBE2"><div style="flex: 1; min-width: 0"><div style="font-size: 10px; font-weight: 600">Market equilibrium</div><div style="font-size: 8.5px; color: #6A675F">Module 3 · Must know</div></div><div style="width: 90px; height: 5px; background: #ECE8DE; border-radius: 3px"><div style="width: 86%; height: 5px; background: #2E7D4F; border-radius: 3px"></div></div><span style="font-size: 9.5px; font-weight: 600; color: #2E7D4F; width: 28px; text-align: right">86%</span></div></div>
+<div style="font-size: 8.5px; color: #6A675F; margin-top: 8px">All results are anonymous and shown only once at least 5 students have practised.</div></div></div></div>
+</sc-if><sc-if value="{{showS2}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px rgba(21,21,21,.12), 0 30px 60px -30px rgba(21,21,21,.45)">
+<div style="height: 26px; background: #ECE9E1; border-bottom: 1px solid #DDD8CC; display: flex; align-items: center; gap: 5px; padding: 0 10px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #E8695E"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #E9B84A"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #63C15A"></span><span style="margin: 0 auto; width: 44%; height: 15px; background: #FFFFFF; border-radius: 5px; font-size: 8.5px; color: #6A675F; display: flex; align-items: center; justify-content: center">unforget.app</span></div>
+<div style="height: 400px; background: #F4F1E8; font-family: 'Instrument Sans', sans-serif; color: #151515; text-align: left; position: relative; overflow: hidden; padding: 12px 26px 0"><div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px"><div style="font-weight: 600; font-size: 13px"><span style="background: #DDEF6E; padding: 0 3px; border-radius: 4px">un</span>forget</div><div style="display: flex; gap: 12px; font-size: 9px; color: #4A4A45"><span>Chats</span><span>Science behind</span><span>Settings</span><span>Help</span><span>Sign out</span></div></div>
+<div style="padding: 0 30px">
+<div style="font-size: 9px; color: #6A675F">← Home</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; margin: 4px 0 8px"><div><div style="font-size: 20px; font-weight: 600; letter-spacing: -0.5px">Introduction to Economics</div><div style="font-size: 9px; color: #6A675F">Exam Wed 27 Jan · Exam mode opens 6 Jan</div></div><div style="text-align: right"><div style="font-size: 22px; font-weight: 600; letter-spacing: -0.6px">78%</div><div style="font-size: 8.5px; color: #6A675F">retained from 5 open lectures</div></div></div>
+<div style="background: #FDFCF8; border: 1px solid #ECE8DE; border-radius: 12px; padding: 8px 12px; margin-bottom: 8px"><div style="display: flex; justify-content: space-between; font-size: 9.5px; font-weight: 600"><span>Understanding depth</span><span style="font-weight: 400; color: #6A675F">how deeply you know what you've practised</span></div><div style="display: flex; height: 6px; border-radius: 3px; overflow: hidden; margin: 6px 0 4px"><span style="width: 30%; background: #B9B4A8"></span><span style="width: 42%; background: #B87503"></span><span style="width: 28%; background: #B3261E"></span></div><div style="display: flex; gap: 12px; font-size: 8.5px"><span style="color: #6A675F">● Remember 14</span><span style="color: #B87503">● Understand 19</span><span style="color: #B3261E">● Apply 13</span></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 600; margin-bottom: 5px"><span>Lectures · 5 of 12 open</span><span style="font-weight: 400">Progress →</span></div>
+<div style="background: #FDFCF8; border: 1px solid #ECE8DE; border-radius: 12px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; "><span style="font-size: 9.5px; color: #6A675F; width: 10px">1</span><div style="flex: 1; min-width: 0"><div style="font-size: 10.5px; font-weight: 600; display: flex; align-items: center">Scarcity and opportunity cost</div><div style="font-size: 8.5px; color: #6A675F">Class 2 Nov</div></div><span style="font-size: 9px; font-weight: 600; color: #2E7D4F; background: #DFF3E3; border-radius: 999px; padding: 2px 8px">91%</span><span style="font-size: 9px; font-weight: 600; border-radius: 999px; padding: 4px 11px; border: 1px solid #D6D1C4;">Practise</span></div><div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-top: 1px solid #EFEBE2"><span style="font-size: 9.5px; color: #6A675F; width: 10px">2</span><div style="flex: 1; min-width: 0"><div style="font-size: 10.5px; font-weight: 600; display: flex; align-items: center">Markets and prices</div><div style="font-size: 8.5px; color: #6A675F">Class 9 Nov</div></div><span style="font-size: 9px; font-weight: 600; color: #2E7D4F; background: #DFF3E3; border-radius: 999px; padding: 2px 8px">84%</span><span style="font-size: 9px; font-weight: 600; border-radius: 999px; padding: 4px 11px; border: 1px solid #D6D1C4;">Practise</span></div><div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-top: 1px solid #EFEBE2"><span style="font-size: 9.5px; color: #6A675F; width: 10px">3</span><div style="flex: 1; min-width: 0"><div style="font-size: 10.5px; font-weight: 600; display: flex; align-items: center">Supply and demand<span style="font-size: 8px; font-weight: 600; color: #B3261E; border: 1px solid #E8A598; border-radius: 999px; padding: 1px 6px; margin-left: 6px">Needs attention</span></div><div style="font-size: 8.5px; color: #6A675F">Class 16 Nov</div></div><span style="font-size: 9px; font-weight: 600; color: #B3261E; background: #FBE3E0; border-radius: 999px; padding: 2px 8px">52%</span><span style="font-size: 9px; font-weight: 600; border-radius: 999px; padding: 4px 11px; background: #151515; color: #FAF9F4;">Practise</span></div><div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-top: 1px solid #EFEBE2"><span style="font-size: 9.5px; color: #6A675F; width: 10px">4</span><div style="flex: 1; min-width: 0"><div style="font-size: 10.5px; font-weight: 600; display: flex; align-items: center">Elasticity</div><div style="font-size: 8.5px; color: #6A675F">Class 23 Nov</div></div><span style="font-size: 9px; font-weight: 600; color: #B87503; background: #FBEFD5; border-radius: 999px; padding: 2px 8px">68%</span><span style="font-size: 9px; font-weight: 600; border-radius: 999px; padding: 4px 11px; border: 1px solid #D6D1C4;">Practise</span></div><div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-top: 1px solid #EFEBE2"><span style="font-size: 9.5px; color: #6A675F; width: 10px">5</span><div style="flex: 1; min-width: 0"><div style="font-size: 10.5px; font-weight: 600; display: flex; align-items: center">Consumer and producer surplus</div><div style="font-size: 8.5px; color: #6A675F">Class 30 Nov</div></div><span style="font-size: 9px; font-weight: 600; color: #B87503; background: #FBEFD5; border-radius: 999px; padding: 2px 8px">73%</span><span style="font-size: 9px; font-weight: 600; border-radius: 999px; padding: 4px 11px; border: 1px solid #D6D1C4;">Practise</span></div></div></div></div></div>
+</sc-if></div></div></div></div><div style="display: flex; justify-content: center; align-items: center; margin-top: 4px"><button type="button" aria-label="Step 1 of 3" aria-current="{{cur0}}" onClick="{{go0}}" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: var(--r-md)"><span style="display: block; width: {{dw0}}; height: 6px; border-radius: 3px; background: {{dc0}}; transition: width .25s ease-out"></span></button><button type="button" aria-label="Step 2 of 3" aria-current="{{cur1}}" onClick="{{go1}}" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: var(--r-md)"><span style="display: block; width: {{dw1}}; height: 6px; border-radius: 3px; background: {{dc1}}; transition: width .25s ease-out"></span></button><button type="button" aria-label="Step 3 of 3" aria-current="{{cur2}}" onClick="{{go2}}" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: var(--r-md)"><span style="display: block; width: {{dw2}}; height: 6px; border-radius: 3px; background: {{dc2}}; transition: width .25s ease-out"></span></button><span style="margin-left: 8px; font-size: 13px; color: var(--pencil)">{{hint}}</span></div>
+</div>
+</div>
+<div aria-hidden="true" style="height: {{howPad}}"></div>
+</section>
+
+<!-- 4 SCIENCE -->
+<section id="science" data-uf-sci="1" aria-labelledby="science-h" style="max-width: 1304px; margin: 0 auto; padding: calc(var(--section-gap) + var(--tab-h)) 8px 0; --uf-ps: {{sciPs}}">
+<div style="position: relative; background: var(--page-white); border-radius: 0 20px 20px 20px; padding: 28px 12px 12px">
+<p class="uf-label" style="position: absolute; left: 0; top: -44px; height: 45px; padding: 0 20px; background: var(--page-white); border-radius: 18px 18px 0 0; display: flex; align-items: center; color: var(--ink)">[03] The science</p>
+<h2 id="science-h" style="font-size: 32px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 48px">How memory works, and <span style="background: linear-gradient(transparent 60%, var(--lime) 60%)">how we use it.</span></h2>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px">
+<div data-uf-card="0" style="--uf-ps: {{ps0}}; border: 1px solid var(--rule); border-radius: var(--r-xl); padding: 10px; background: var(--card-white); box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 16px">
+<div role="img" aria-label="Remembered a week later: 61% after recalling, 40% after rereading." style="background: var(--cream); border-radius: var(--r-sm); height: 240px; box-sizing: border-box; padding: 22px 18px 18px; display: flex; flex-direction: column; gap: 16px">
+<div aria-hidden="true" style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 13px; color: var(--graphite)">Remembered a week later</span></div>
+<div aria-hidden="true" style="flex: 1; min-height: 0; display: grid; grid-template-columns: 80px minmax(0, 1fr); align-content: center; padding-bottom: 12px; align-items: center; column-gap: 12px; row-gap: 12px">
+<div style="font-size: 13px; font-weight: 600">Recalling</div>
+<div style="height: 40px; background: #E3E0D6; border-radius: 10px; overflow: hidden"><div class="uf-once" style="height: 100%; width: 61%; background: var(--lime); border-radius: 10px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; box-sizing: border-box; font-size: 13px; font-weight: 600; animation: uf-grow 1.4s cubic-bezier(.2,.7,.2,1) 1 both">61%</div></div>
+<div style="font-size: 13px; font-weight: 600; color: var(--graphite)">Rereading</div>
+<div style="height: 40px; background: #E3E0D6; border-radius: 10px; overflow: hidden"><div class="uf-once" style="height: 100%; width: 40%; background: #C9C6BC; border-radius: 10px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; box-sizing: border-box; font-size: 13px; font-weight: 600; animation: uf-grow 1.4s cubic-bezier(.2,.7,.2,1) .15s 1 both">40%</div></div>
+</div></div>
+<div style="padding: 4px 6px 8px; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: start">
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.3px; line-height: 1.15">Recall</h3>
+<div><!-- SOURCE PENDING (61% vs 40%): owner will supply --></div>
+<p style="grid-column: 1 / -1; margin: 12px 0 0; color: var(--graphite); font-size: 15px; line-height: 1.5; max-width: 45ch">Students answer questions instead of rereading. Recalling makes memory stronger.</p>
+</div></div>
+<div data-uf-card="1" style="--uf-ps: {{ps1}}; border: 1px solid var(--rule); border-radius: var(--r-xl); padding: 10px; background: var(--card-white); box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 16px">
+<div role="img" aria-label="Memory after a lecture: it drops, and each review brings it back up, staying high until the exam. Without practice it keeps falling. With spacing, 16.5% more is remembered a month later." style="background: var(--cream); border-radius: var(--r-sm); height: 240px; box-sizing: border-box; padding: 22px 18px 18px; display: flex; flex-direction: column; gap: 16px">
+<div aria-hidden="true" style="display: flex; align-items: baseline; gap: 10px"><span class="uf-num" style="font-size: 30px; font-weight: 600; letter-spacing: -0.5px; line-height: 1">+16.5%</span><span style="font-size: 13px; color: var(--graphite)">remembered a month later</span></div>
+<svg viewBox="0 0 320 140" width="100%" aria-hidden="true" focusable="false" style="display: block; flex: 1; min-height: 0; width: 100%">
+<g stroke="#6A675F" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 118 L22 6"></path><path d="M18 11 L22 6 L26 11"></path><path d="M22 118 L314 118"></path><path d="M309 114 L314 118 L309 122"></path></g>
+<text transform="translate(12 62) rotate(-90)" font-size="12" fill="#6A675F" font-family="Instrument Sans" text-anchor="middle">Memory</text>
+<text x="26" y="136" font-size="12" fill="#6A675F" font-family="Instrument Sans">Lecture</text><text x="168" y="136" font-size="12" fill="#6A675F" font-family="Instrument Sans" text-anchor="middle">Time</text><text x="314" y="136" font-size="12" fill="#6A675F" font-family="Instrument Sans" text-anchor="end">Exam</text>
+<g transform="translate(24 4) scale(0.92)">
+<path d="M10 18 Q40 106 310 112" fill="none" stroke="#A9A69C" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"></path>
+<text x="310" y="100" font-size="12.6" fill="#6A675F" font-family="Instrument Sans" text-anchor="end">without practice</text>
+<path d="M10 18 Q26 84 56 96 L56 18 Q96 62 136 74 L136 18 Q196 50 236 58 L236 18 Q280 34 310 40" fill="none" stroke="#151515" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" class="uf-once" style="stroke-dasharray: 560; animation: uf-draw2 2.5s ease-in-out 1 both"></path>
+<circle cx="56" cy="18" r="6.5" fill="#DDEF6E" stroke="#151515" stroke-width="2" class="uf-once" style="animation: uf-dot1 2.5s ease 1 both"></circle>
+<circle cx="136" cy="18" r="6.5" fill="#DDEF6E" stroke="#151515" stroke-width="2" class="uf-once" style="animation: uf-dot2 2.5s ease 1 both"></circle>
+<circle cx="236" cy="18" r="6.5" fill="#DDEF6E" stroke="#151515" stroke-width="2" class="uf-once" style="animation: uf-dot3 2.5s ease 1 both"></circle>
+</g>
+</svg></div>
+<div style="padding: 4px 6px 8px; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: start">
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.3px; line-height: 1.15">Spacing</h3>
+<div><!-- SOURCE PENDING (+16.5%): owner will supply --></div>
+<p style="grid-column: 1 / -1; margin: 12px 0 0; color: var(--graphite); font-size: 15px; line-height: 1.5; max-width: 45ch">Practice is built so that each concept comes back right before a student would forget it.</p>
+</div></div>
+<div data-uf-card="2" style="--uf-ps: {{ps2}}; border: 1px solid var(--rule); border-radius: var(--r-xl); padding: 10px; background: var(--card-white); box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 16px">
+<div role="img" aria-label="A question that gets deeper in three levels: remember (what is demand?), understand (why does the price rise when demand grows?) and apply (a café doubles its customers: what happens to the price?)." style="background: var(--cream); border-radius: var(--r-sm); height: 240px; box-sizing: border-box; padding: 22px 18px 18px; display: flex; flex-direction: column; gap: 16px">
+<div aria-hidden="true" style="position: relative; height: 48px; flex: none; background: #FFFFFF; border: 1.5px solid #151515; border-radius: 10px; line-height: 1.3"><div class="uf-once" style="position: absolute; inset: 0; display: flex; align-items: center; padding: 0 12px; font-size: 13px; font-weight: 600; opacity: 0; animation: uf-q1 3.75s ease 1 both">What is demand?</div><div class="uf-once" style="position: absolute; inset: 0; display: flex; align-items: center; padding: 0 12px; font-size: 13px; font-weight: 600; opacity: 0; animation: uf-q2 3.75s ease 1 both">Why does the price rise when demand grows?</div><div class="uf-once" style="position: absolute; inset: 0; display: flex; align-items: center; padding: 0 12px; font-size: 13px; font-weight: 600; opacity: 0; animation: uf-q3 3.75s ease 1 both">A café doubles its customers. What happens to the price?</div></div>
+<div aria-hidden="true" style="flex: 1; min-height: 0; display: flex; align-items: flex-end; gap: 10px"><div style="display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1"><div style="width: 100%; height: 32px; border: 1.5px solid #151515; border-radius: 8px; background: #FFFFFF; position: relative; overflow: hidden"><div class="uf-once" style="position: absolute; left: 0; right: 0; bottom: 0; background: #DDEF6E; height: 0; animation: uf-lv1 3.75s ease 1 both"></div></div><div style="font-size: 13px; font-weight: 600">Remember</div></div><div style="display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1"><div style="width: 100%; height: 62px; border: 1.5px solid #151515; border-radius: 8px; background: #FFFFFF; position: relative; overflow: hidden"><div class="uf-once" style="position: absolute; left: 0; right: 0; bottom: 0; background: #DDEF6E; height: 0; animation: uf-lv2 3.75s ease 1 both"></div></div><div style="font-size: 13px; font-weight: 600">Understand</div></div><div style="display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1"><div style="width: 100%; height: 92px; border: 1.5px solid #151515; border-radius: 8px; background: #FFFFFF; position: relative; overflow: hidden"><div class="uf-once" style="position: absolute; left: 0; right: 0; bottom: 0; background: #DDEF6E; height: 0; animation: uf-lv3 3.75s ease 1 both"></div></div><div style="font-size: 13px; font-weight: 600">Apply</div></div></div></div>
+<div style="padding: 4px 6px 8px; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: start">
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.3px; line-height: 1.15">Depth</h3>
+<div><!-- source removed from view at owner request: Bloom's revised taxonomy --></div>
+<p style="grid-column: 1 / -1; margin: 12px 0 0; color: var(--graphite); font-size: 15px; line-height: 1.5; max-width: 45ch">Questions go from remember, to understand, to apply.</p>
+</div></div>
+<div data-uf-card="3" style="--uf-ps: {{ps3}}; border: 1px solid var(--rule); border-radius: var(--r-xl); padding: 10px; background: var(--card-white); box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 16px">
+<div role="img" aria-label="A tutor chat after a wrong answer: the student asks why the price goes up, the tutor explains and points to slide 9 of the course. Feedback right after a mistake means five times more is remembered." style="background: var(--cream); border-radius: var(--r-sm); height: 240px; box-sizing: border-box; padding: 22px 18px 18px; display: flex; flex-direction: column; gap: 16px">
+<div aria-hidden="true" class="uf-once" style="display: flex; align-items: baseline; gap: 10px; animation: uf-b1 2.4s ease 1 both"><span class="uf-num" style="font-size: 30px; font-weight: 600; letter-spacing: -0.5px; line-height: 1">×5</span><span style="font-size: 13px; color: var(--graphite)">more remembered</span></div>
+<div aria-hidden="true" style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; font-size: 13px">
+<div class="uf-once" style="animation: uf-b2 2.4s ease 1 both; align-self: flex-end; background: #151515; color: #FAF9F4; border-radius: 12px 12px 4px 12px; padding: 7px 11px">Why does the price go up?</div>
+<div class="uf-once" style="animation: uf-b3 2.4s ease 1 both; align-self: flex-start; max-width: 92%; background: #FFFFFF; border-radius: 12px 12px 12px 4px; padding: 9px 12px; line-height: 1.4">Picture 20 coffees and 40 people who want one. The café can charge more and still sell out. More demand, same supply = higher price. <span style="display: inline-block; margin-top: 4px; background: #DDEF6E; border: 1px solid #151515; border-radius: 999px; padding: 0 8px; font-size: 11.5px; font-weight: 600">Slide 9</span></div>
+</div></div>
+<div style="padding: 4px 6px 8px; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: start">
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.3px; line-height: 1.15">AI tutor</h3>
+<div><!-- source removed from view at owner request: Pashler et al., 2005 --></div>
+<p style="grid-column: 1 / -1; margin: 12px 0 0; color: var(--graphite); font-size: 15px; line-height: 1.5; max-width: 45ch">After a wrong answer, the tutor explains why, and students can ask more to dig deeper.</p>
+</div></div>
+</div>
+<div data-uf-card="4" style="--uf-ps: {{ps4}}; margin-top: 88px; background: var(--lime-wash); border-radius: var(--r-sm); padding: 28px 12px 2px">
+<p class="uf-label" style="margin-bottom: 16px">The result</p>
+<h3 style="font-size: 26px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 32px">Learning that goes deeper and lasts.</h3>
+<div>
+<div style="padding: 20px 0 22px; border-top: 1px solid var(--ink)"><p class="uf-num" style="margin: 0; font-size: 34px; font-weight: 600; letter-spacing: -1px; line-height: 1.05">222 studies</p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: var(--ink); max-width: 45ch">agree: regular practice with questions raises achievement</p><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: var(--pencil)">Yang et al., 2021 · 48,000+ students</p></div>
+<div style="padding: 20px 0 22px; border-top: 1px solid var(--ink)"><p class="uf-num" style="margin: 0; font-size: 34px; font-weight: 600; letter-spacing: -1px; line-height: 1.05"><span aria-hidden="true">C → B</span><span class="uf-sr">From a C to a B</span></p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: var(--ink); max-width: 45ch">a full letter grade higher on course exams with spaced practice</p><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: var(--pencil)">Rawson et al., 2013 · university course</p></div>
+<div style="padding: 20px 0 22px; border-top: 1px solid var(--ink)"><p class="uf-num" style="margin: 0; font-size: 34px; font-weight: 600; letter-spacing: -1px; line-height: 1.05"><span aria-hidden="true">68% vs 44%</span><span class="uf-sr">68% versus 44%</span></p><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: var(--ink); max-width: 45ch">correct on new questions that apply the material, after practice vs rereading</p><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: var(--pencil)">Butler, 2010 · university students</p></div>
+</div></div>
+</div>
+</section>
+
+<!-- 5 WHO IT'S FOR -->
+<section id="who" aria-labelledby="who-h" style="max-width: 1240px; margin: 0 auto; padding: var(--section-gap) 20px 0">
+<h2 id="who-h" class="uf-label" style="margin-bottom: 24px">[04] Who it's for</h2>
+<div class="uf-row" style="padding: 20px 0 24px; border-top: 1px solid var(--ink)">
+<h3 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.5px; line-height: 1.15; color: var(--ink)"><span class="uf-name">Students</span></h3>
+<p style="margin: 8px 0 0; font-size: 19px; font-weight: 600; letter-spacing: -0.2px; line-height: 1.3; color: var(--ink)">Walk into the exam knowing it.</p>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.5; color: var(--graphite); max-width: 60ch">Practice brings back what is slipping away, so learning builds all semester and there's no need to cram.</p>
+</div>
+<div class="uf-row" style="padding: 20px 0 24px; border-top: 1px solid var(--ink)">
+<h3 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.5px; line-height: 1.15; color: var(--ink)"><span class="uf-name">Professors</span></h3>
+<p style="margin: 8px 0 0; font-size: 19px; font-weight: 600; letter-spacing: -0.2px; line-height: 1.3; color: var(--ink)">Teaching that goes deeper. Students who study smarter.</p>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.5; color: var(--graphite); max-width: 60ch">Connects to the LMS or takes direct uploads. Under 10 minutes per module, then weekly insight into what the class needs.</p>
+</div>
+<div class="uf-row" style="padding: 20px 0 24px; border-top: 1px solid var(--ink)">
+<h3 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.5px; line-height: 1.15; color: var(--ink)"><span class="uf-name">Faculties</span></h3>
+<p style="margin: 8px 0 0; font-size: 19px; font-weight: 600; letter-spacing: -0.2px; line-height: 1.3; color: var(--ink)">Higher pass rates across programmes.</p>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.5; color: var(--graphite); max-width: 60ch">Fewer resits, more students graduating on time, and a stronger reputation for teaching quality.</p>
+</div>
+<div style="border-top: 1px solid var(--ink)"></div>
+</section>
+
+<!-- 6 PILOT -->
+<section id="pilot" aria-labelledby="pilot-h" style="max-width: 1240px; margin: 0 auto; padding: calc(var(--section-gap) + var(--tab-h)) 8px var(--sp-2xl)">
+<div style="position: relative; background: var(--ink); color: var(--page-white); border-radius: 0 20px 20px 20px; padding: 28px 12px 12px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<p class="uf-label" style="position: absolute; left: 0; top: -44px; height: 45px; padding: 0 20px; background: var(--ink); color: var(--lime); border-radius: 18px 18px 0 0; display: flex; align-items: center">[05] Pilot</p>
+<div style="flex: 1 1 100%; min-width: 0">
+<h2 id="pilot-h" style="font-size: 36px; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 16px; font-weight: 600">Join the <span style="color: var(--ink); background: var(--lime); padding: 0 10px; border-radius: var(--r-md); -webkit-box-decoration-break: clone; box-decoration-break: clone">pilot.</span></h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-on-dark); max-width: 560px">Pilot partners shape how Unforget works, see results in their own courses, and get what they need built fast.</p>
+</div>
+<sc-if value="{{formOpen}}"><form id="uf-form" method="post" novalidate onSubmit="{{submit}}" onInput="{{onField}}" style="flex: 1 1 100%; background: var(--page-white); color: var(--ink); border-radius: var(--r-sm); padding: 20px 16px 16px; display: flex; flex-direction: column; gap: 16px; position: relative">
+<h3 style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.2">Apply for the pilot</h3>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="uf-name" style="font-size: 14px; font-weight: 600; color: var(--ink)">Full name</label><input id="uf-name" type="text" name="name" required autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Your full name" aria-invalid="{{nameInv}}" aria-describedby="{{nameDesc}}" style="width: 100%; box-sizing: border-box; border: 1px solid {{nameEdge}}; border-radius: var(--r-md); padding: 0 14px; min-height: 52px; font-size: 16px; font-family: inherit; background: var(--card-white); color: var(--ink)"><p id="uf-err-name" class="uf-err" style="display: {{errNameDisp}}">{{errName}}</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="uf-email" style="font-size: 14px; font-weight: 600; color: var(--ink)">Email</label><input id="uf-email" type="email" name="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="name@example.com" aria-invalid="{{emailInv}}" aria-describedby="{{emailDesc}}" style="width: 100%; box-sizing: border-box; border: 1px solid {{emailEdge}}; border-radius: var(--r-md); padding: 0 14px; min-height: 52px; font-size: 16px; font-family: inherit; background: var(--card-white); color: var(--ink)"><p id="uf-err-email" class="uf-err" style="display: {{errEmailDisp}}">{{errEmail}}</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="uf-uni" style="font-size: 14px; font-weight: 600; color: var(--ink)">University <span style="font-weight: 400; color: var(--pencil)">(optional)</span></label><input id="uf-uni" type="text" name="university" autocomplete="organization" enterkeyhint="next" placeholder="Your university" style="width: 100%; box-sizing: border-box; border: 1px solid var(--field-edge); border-radius: var(--r-md); padding: 0 14px; min-height: 52px; font-size: 16px; font-family: inherit; background: var(--card-white); color: var(--ink)"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="uf-role" style="font-size: 14px; font-weight: 600; color: var(--ink)">Role <span style="font-weight: 400; color: var(--pencil)">(optional)</span></label><select id="uf-role" name="role" autocomplete="off" style="width: 100%; box-sizing: border-box; border: 1px solid var(--field-edge); border-radius: var(--r-md); padding: 0 14px; min-height: 52px; font-size: 16px; font-family: inherit; background: var(--card-white); color: var(--ink)"><option value="">Choose your role</option><option>Professor or lecturer</option><option>Faculty staff</option><option>Student</option><option>Parent</option><option>Other</option></select></div>
+<div style="margin-top: 4px"><button type="submit" class="uf-btn" aria-busy="{{busy}}" style="width: 100%; min-height: 52px; font-size: 16px">{{submitLabel}}</button><p id="uf-form-status" class="uf-err uf-status" aria-live="polite">{{formMsg}}</p></div>
+</form></sc-if><sc-if value="{{formDone}}"><div id="uf-form-done" tabindex="-1" style="flex: 1 1 100%; background: var(--page-white); color: var(--ink); border-radius: var(--r-sm); padding: 24px 16px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.3px; line-height: 1.2">Thanks, you're on the list.</h3>
+<sc-if value="{{hasEmbed}}"><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: var(--graphite)">Pick a time for your intro call below.</p>
+<iframe src="{{bookEmbed}}" title="Book an intro call" loading="lazy" style="display: block; width: calc(100% + 16px); margin: 16px -8px 0; height: 720px; border: 0; border-radius: 12px; background: #FFFFFF"></iframe>
+<a href="{{bookingUrl}}" target="_blank" rel="noopener" style="display: inline-block; margin-top: 12px; font-size: 14px; color: var(--graphite)">Calendar not loading? Open it in a new tab</a></sc-if><sc-if value="{{noEmbed}}"><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: var(--graphite)">{{doneMsg}}</p>
+<a class="uf-btn" href="{{bookingUrl}}" target="_blank" rel="noopener" style="display: {{bookBtn}}; margin-top: 24px; min-height: 52px; font-size: 16px; line-height: 52px; text-align: center">Book an intro call →</a></sc-if>
+</div></sc-if>
+</div>
+</section>
+
+
+</main>
+
+<footer style="border-top: 2px solid var(--ink)">
+<div style="max-width: 1240px; margin: 0 auto; padding: 40px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; font-size: 14px">
+<div style="display: flex; align-items: center; gap: 4px; font-size: 20px; font-weight: 600; letter-spacing: -0.4px"><span style="background: var(--lime); padding: 0 5px; border-radius: 5px">un</span><span>forget</span></div>
+<!-- TODO owner: contact email, LinkedIn URL, privacy page -->
+<p style="margin: 0; color: var(--graphite)">© 2026 · Brussels</p>
+</div>
+</footer>
+</div>
+</template>
+<script>
+const PILOT_ENDPOINT = ''; // TODO owner: form endpoint
+const BOOKING_URL = 'https://calendly.com/d-darianalysenko/30min';
+// Booking link with the visitor's name and email filled in (Calendly reads ?name= and ?email=).
+const ufBookUrl = (d) => { if (!BOOKING_URL) return ''; const u = new URL(BOOKING_URL); if (d && d.name) u.searchParams.set('name', d.name); if (d && d.email) u.searchParams.set('email', d.email); return u.toString(); };
+// Calendly's embed posts "calendly.*" messages once it has loaded. If none arrive (the page
+// blocks embedded frames, or Calendly is unreachable), fall back to a normal booking button.
+const ufWatchEmbed = (onFail) => {
+  let ok = false;
+  const on = (e) => { if (/^https:\/\/([a-z0-9-]+\.)*calendly\.com$/.test(e.origin) && e.data && typeof e.data.event === 'string' && e.data.event.indexOf('calendly.') === 0) { ok = true; window.removeEventListener('message', on); } };
+  window.addEventListener('message', on);
+  setTimeout(() => { if (!ok) { window.removeEventListener('message', on); onFail(); } }, 6000);
+};
+// The same link as an inline embed, shown on the page after the form (no new tab).
+const ufBookEmbed = (d) => { const b = ufBookUrl(d); if (!b) return ''; const u = new URL(b); u.searchParams.set('embed_type', 'Inline'); u.searchParams.set('embed_domain', location.hostname || 'localhost'); u.searchParams.set('hide_gdpr_banner', '1'); u.searchParams.set('background_color', 'ffffff'); u.searchParams.set('primary_color', '151515'); return u.toString(); };
+
+class DCLogic { constructor(props){ this.props = props || {}; this.state = {}; } setState(p){ Object.assign(this.state, typeof p === 'function' ? p(this.state) : p); __uf.schedule(); } }
+const __uf = (() => {
+  const root = document.getElementById('uf-root');
+  const tpl = document.getElementById('uf-tpl');
+  const bindings = []; let comp = null, vals = {}, queued = false;
+  const RX = /\{\{\s*([^}]+?)\s*\}\}/g;
+  const val = (k) => k === 'true' ? true : k === 'false' ? false : vals[k];
+  const fill = (t) => t.replace(RX, (_, k) => { const v = val(k); return v == null ? '' : String(v); });
+  function walk(node) {
+    if (node.nodeType === 3) { if (RX.test(node.nodeValue)) { RX.lastIndex = 0; const t = node.nodeValue; bindings.push(() => { node.nodeValue = fill(t); }); } RX.lastIndex = 0; return; }
+    if (node.nodeType !== 1) return;
+    if (node.tagName === 'SC-IF') {
+      const key = node.getAttribute('value').replace(/[{}\s]/g, '');
+      const anchor = document.createComment('if ' + key); const kids = [...node.childNodes];
+      node.replaceWith(anchor); kids.forEach(walk); let shown = false;
+      bindings.push(() => { const on = !!val(key); if (on && !shown) { let ref = anchor; kids.forEach(k => { ref.after(k); ref = k; }); shown = true; } else if (!on && shown) { kids.forEach(k => k.remove()); shown = false; } });
+      return;
+    }
+    for (const a of [...node.attributes]) {
+      if (!a.value.includes('{{')) continue;
+      const name = a.name, t = a.value;
+      if (/^on[a-z]+$/i.test(name)) { const key = t.replace(/[{}\s]/g, ''); node.removeAttribute(name); node.addEventListener(name.slice(2).toLowerCase(), (e) => { const f = vals[key]; if (typeof f === 'function') f(e); }); continue; }
+      bindings.push(() => { node.setAttribute(name, fill(t)); });
+    }
+    [...node.childNodes].forEach(walk);
+  }
+  // Safari scales boxes but not text with CSS zoom: there, turn every zoom into a transform
+  // Always scale with transforms: Safari keeps a minimum text size inside zoomed elements, so tiny mock text came out too big
+  const zoomOk = false;
+  function fixZoom() {
+    if (zoomOk) return;
+    root.querySelectorAll('[style*="zoom"]').forEach(el => {
+      const m = /(?:^|;)\s*zoom:\s*([\d.]+)/.exec(el.getAttribute('style') || ''); if (!m) return;
+      const z = parseFloat(m[1]); el.style.zoom = '1'; if (!(z > 0) || z === 1) return;
+      let inner = el.__ufInner;
+      if (!inner) {
+        const w0 = el.offsetWidth;
+        inner = document.createElement('div');
+        while (el.firstChild) inner.appendChild(el.firstChild);
+        el.appendChild(inner); el.__ufInner = inner; el.__ufW = w0;
+      }
+      inner.style.cssText = 'width:' + el.__ufW + 'px;transform:scale(' + z + ');transform-origin:top left';
+      el.style.width = (el.__ufW * z) + 'px'; el.style.height = (inner.offsetHeight * z) + 'px';
+    });
+  }
+  function update() { queued = false; vals = comp.renderVals() || {}; bindings.forEach(b => b()); fixZoom(); }
+  return {
+    schedule() { if (!queued && comp) { queued = true; requestAnimationFrame(update); } },
+    mount(C) { const frag = tpl.content.cloneNode(true); [...frag.childNodes].forEach(walk); root.appendChild(frag); comp = new C({}); update(); }
+  };
+})();
+
+// Close-ups for the How it works images: P = professors, S = students; index = step. Omitted = whole screen.
+// [x, y, w, h] in mockup pixels; h = 0 means fit the width and let it run off the bottom of the frame.
+// 'native' = a simpler phone-sized version of the screen, drawn directly in the frame.
+const UF_FOCUS = { P: [null, 'native', null], S: [] };
+const ufReduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const UF_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const UF_SUBMIT = 'Book an intro call →';
+const UF_FORM_ERROR = "Something went wrong and your details weren't sent. Please try again.";
+// How it works mockups: each is cropped to its focal area at 0.7 scale. x / y = mockup pixels cut from the left / top; r = keep the right edge.
+const UF_CROP = 0.7;
+const UF_CROPS = {
+  P: [{ x: 186, y: 40 }, { x: 130, y: 27 }, { x: 130, y: 27 }],
+  S: [{ x: 32, y: 27 }, { r: 8, y: 27 }, { x: 52, y: 62 }]
+};
+const UF_ALTS = {
+  P: ["Canvas course page with Unforget connected: 12 lectures imported, 52 students joined, and module 3, Supply and demand, ready to review.",
+      "The professor's review screen for the module Supply and demand: concepts sorted by importance, each with its claims, and an Approve module button.",
+      "Weekly class insight for Economics Group A: how many students practised this week, what the class retains, and the concepts to revisit."],
+  S: ["A practice question asking the student to compare a movement along the demand curve with a shift of it, with feedback on each answer.",
+      "The AI tutor open over a practice question, explaining why the price of tea shifts the demand for coffee.",
+      "A student's course page for Introduction to Economics: the exam date, how deeply they understand what they practised, and each lecture."]
+};
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'professors', step: 0, cardW: 312, pin: false, howTop: 0, howPad: 0, cg: {}, menu: false, scrolled: false, hdrCta: false,
+      sending: false, sent: false, errName: '', errEmail: '', formMsg: '' };
+    if (typeof window !== 'undefined') setTimeout(() => this.arm(), 0);
+  }
+  arm() {
+    const d = document, win = window;
+    this.howSec = d.querySelector('[data-uf-how]');
+    this.track = this.howSec && this.howSec.querySelector('[data-uf-track]');
+    // Problem rows: number, sentence and source reveal once, in sequence (never under reduced motion)
+    const rows = [...d.querySelectorAll('.uf-stat')];
+    if (!ufReduced() && 'IntersectionObserver' in win && rows.length) {
+      d.getElementById('uf-root').classList.add('uf-motion');
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.3 });
+      rows.forEach((r) => io.observe(r));
+    }
+    // Science cards play once when they scroll into view; header state follows the scroll position
+    const onScroll = () => {
+      const ih = win.innerHeight, y = win.scrollY || 0;
+      const cg = Object.assign({}, this.state.cg); let ch = false;
+      d.querySelectorAll('[data-uf-card]').forEach((c) => { const k = c.getAttribute('data-uf-card'); if (!cg[k] && c.getBoundingClientRect().top < ih * 0.9) { cg[k] = true; ch = true; } });
+      const cta = d.getElementById('uf-hero-cta'), pil = d.getElementById('pilot');
+      const pastHero = cta ? cta.getBoundingClientRect().bottom < 60 : y > 400;
+      const pr = pil && pil.getBoundingClientRect();
+      const pilotIn = !!pr && pr.top < ih && pr.bottom > 60;
+      const next = { scrolled: y > 4, hdrCta: pastHero && !pilotIn };
+      if (ch) next.cg = cg;
+      if (ch || next.scrolled !== this.state.scrolled || next.hdrCta !== this.state.hdrCta) this.setState(next);
+    };
+    win.addEventListener('scroll', onScroll, { passive: true });
+    win.addEventListener('resize', onScroll);
+    onScroll();
+    // How it works: the interface image is scaled to the card width (never cropped),
+    // and the block pins while vertical scrolling moves through steps 1 → 2 → 3.
+    this.measureHow = () => {
+      const sec = this.howSec, t = this.track; if (!sec || !t) return;
+      const card = t.children[0]; const fit = Math.max(0.3, Math.min(0.8, (card.clientWidth - 28) / 640));
+      sec.style.setProperty('--uf-fit', fit.toFixed(4));
+      if (card.clientWidth !== this.state.cardW) this.setState({ cardW: card.clientWidth });
+      const pinEl = sec.querySelector('[data-uf-how-pin]'); if (!pinEl) return;
+      const vh = win.innerHeight, hh = 64, h = pinEl.offsetHeight;
+      const pin = !ufReduced() && h + 8 <= vh - hh;
+      const top = pin ? Math.round(hh + Math.max(0, (vh - hh - h) / 2)) : 0;
+      const pad = pin ? Math.round(vh * 1.2) : 0;
+      if (pin !== this.state.pin || top !== this.state.howTop || pad !== this.state.howPad) this.setState({ pin, howTop: top, howPad: pad });
+    };
+    this.onHowScroll = () => {
+      if (!this.state.pin || !this.howSec) return;
+      const sec = this.howSec, padTop = parseFloat(getComputedStyle(sec).paddingTop) || 0;
+      const p = this.state.howTop - (sec.getBoundingClientRect().top + padTop);
+      const band = this.state.howPad / 3;
+      const i = p < band ? 0 : p < 2 * band ? 1 : 2;
+      if (i !== this.lastBand) { this.lastBand = i; if (i !== this.cardIndex()) this.goCard(i); }
+    };
+    win.addEventListener('scroll', () => this.onHowScroll(), { passive: true });
+    win.addEventListener('resize', () => { this.measureHow(); this.onHowScroll(); });
+    this.measureHow(); setTimeout(() => { this.measureHow(); this.onHowScroll(); }, 400);
+    // How it works: the dots follow the swipe position of the track
+    if (this.track) {
+      let raf = 0;
+      this.track.addEventListener('scroll', () => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => { raf = 0; const i = this.cardIndex(); if (i !== this.state.step) this.setState({ step: i }); });
+      }, { passive: true });
+    }
+    // Menu: Escape closes and returns focus to the button; a tap or focus outside the header closes it
+    d.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.state.menu) { e.preventDefault(); this.closeMenu(true); } });
+    const outside = (e) => { if (!this.state.menu) return; const h = d.getElementById('uf-header'); if (h && !h.contains(e.target)) this.closeMenu(false); };
+    d.addEventListener('pointerdown', outside);
+    d.addEventListener('focusin', outside);
+  }
+  cards() { return this.track ? [...this.track.children] : []; }
+  cardIndex() {
+    const t = this.track, cs = this.cards(); if (!t || !cs.length) return 0;
+    const x = t.scrollLeft;
+    if (x >= t.scrollWidth - t.clientWidth - 2) return cs.length - 1;
+    let best = 0, bd = Infinity;
+    cs.forEach((c, i) => { const dd = Math.abs(c.offsetLeft - x); if (dd < bd) { bd = dd; best = i; } });
+    return best;
+  }
+  goCard(i) {
+    const t = this.track, c = this.cards()[i]; if (!t || !c) return;
+    t.scrollTo({ left: c.offsetLeft, behavior: ufReduced() ? 'auto' : 'smooth' });
+    this.setState({ step: i });
+  }
+  toggleMenu() {
+    if (this.state.menu) { this.closeMenu(true); return; }
+    this.setState({ menu: true });
+    requestAnimationFrame(() => { const a = document.querySelector('#uf-menu a'); if (a) a.focus(); });
+  }
+  closeMenu(refocus) {
+    if (!this.state.menu) return;
+    this.setState({ menu: false });
+    if (refocus) { const b = document.getElementById('uf-menu-btn'); if (b) b.focus(); }
+  }
+  switchTab(tab, focus) {
+    if (tab !== this.state.tab) {
+      this.setState({ tab, step: 0 });
+      if (this.track) this.track.scrollLeft = 0;
+      const p = document.getElementById('uf-how-panel');
+      if (p && p.animate && !ufReduced()) p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    }
+    if (focus) requestAnimationFrame(() => { const b = document.getElementById(tab === 'students' ? 'uf-tab-stu' : 'uf-tab-prof'); if (b) b.focus(); });
+  }
+  tabKey(e) {
+    const k = e.key; let next = null;
+    if (k === 'ArrowRight' || k === 'ArrowLeft') next = this.state.tab === 'professors' ? 'students' : 'professors';
+    else if (k === 'Home') next = 'professors';
+    else if (k === 'End') next = 'students';
+    if (!next) return;
+    e.preventDefault(); this.switchTab(next, true);
+  }
+  checkForm(form) {
+    const name = form.elements.name.value.trim(), email = form.elements.email.value.trim();
+    return { errName: name ? '' : 'Please enter your name.', errEmail: UF_EMAIL.test(email) ? '' : 'Please enter a valid email address.' };
+  }
+  onField(e) {
+    // once a field has been flagged, clear its message as soon as it is valid
+    const f = e.target && e.target.form; if (!f || !(this.state.errName || this.state.errEmail)) return;
+    const v = this.checkForm(f);
+    this.setState({ errName: this.state.errName && v.errName, errEmail: this.state.errEmail && v.errEmail });
+  }
+  async submit(e) {
+    e.preventDefault();
+    const form = e.target; if (this.state.sending) return;
+    const v = this.checkForm(form);
+    this.setState({ errName: v.errName, errEmail: v.errEmail, formMsg: '' });
+    if (v.errName || v.errEmail) {
+      const bad = v.errName ? form.elements.name : form.elements.email;
+      bad.focus({ preventScroll: true });
+      (bad.parentNode || bad).scrollIntoView({ block: 'center', behavior: ufReduced() ? 'auto' : 'smooth' });
+      return;
+    }
+    const fail = () => { this.setState({ sending: false }); setTimeout(() => this.setState({ formMsg: UF_FORM_ERROR }), 60); };
+    const data = { name: form.elements.name.value.trim(), email: form.elements.email.value.trim(), university: form.elements.university.value.trim(), role: form.elements.role.value };
+    const bookUrl = ufBookUrl(data);
+    const done = () => { const emb = ufBookEmbed(data); this.setState({ sending: false, sent: true, bookUrl, bookEmbed: emb }); if (emb) ufWatchEmbed(() => this.setState({ bookEmbed: '', embedFailed: true })); requestAnimationFrame(() => { const el = document.getElementById('uf-form-done'); if (el) el.focus(); }); };
+    if (!PILOT_ENDPOINT) { if (bookUrl) { done(); return; } console.warn('PILOT_ENDPOINT not set'); fail(); return; }
+    const btn = form.querySelector('button[type="submit"]');
+    this.setState({ sending: true }); if (btn) btn.disabled = true;
+    try {
+      const r = await fetch(PILOT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      if (btn) btn.disabled = false;
+      done();
+    } catch (err) {
+      if (btn) btn.disabled = false;
+      if (bookUrl) done(); else fail();
+    }
+  }
+  renderVals() {
+    const s = this.state.tab === 'students';
+    const st = this.state.step;
+    const steps = s ? [["Personal practice for every student", "Short sessions, scheduled across the whole course, so each learner remembers and understands the most."], ["An AI tutor, right inside practice", "Stuck? The tutor opens over the question and explains from course materials, with the exact slide."], ["Their own progress", "Every lecture, how much they retain, and what needs attention before the exam."]] : [["Add the course", "Connect the university's LMS and courses come in automatically, or upload the materials directly."], ["Approve what matters", "AI sorts each lecture into concepts by importance, with the claims inside each. Professors approve in minutes."], ["See what the class needs", "Each week, the professor sees which concepts the class finds hard. Anonymous and at class level."]];
+    const cg = this.state.cg || {};
+    const v = {
+      isStudents: s, isProfessors: !s,
+      sciPs: 'paused', ps0: cg[0] ? 'running' : 'paused', ps1: cg[1] ? 'running' : 'paused', ps2: cg[2] ? 'running' : 'paused', ps3: cg[3] ? 'running' : 'paused', ps4: cg[4] ? 'running' : 'paused',
+      menuOpen: !!this.state.menu, menuClosed: !this.state.menu, menuDisp: this.state.menu ? 'block' : 'none',
+      toggleMenu: () => this.toggleMenu(), closeMenu: () => this.closeMenu(false),
+      hdrLine: this.state.scrolled ? '#D9D6CC' : 'transparent', hdrCta: this.state.hdrCta ? 'inline-flex' : 'none',
+      hint: 'Scroll for all 3 steps',
+      heading: s ? 'Personal practice for every student, all semester long.' : 'From course materials to student practice, in three steps.',
+      pillX: s ? '100%' : '0%', tiProf: s ? '-1' : '0', tiStu: s ? '0' : '-1', panelBy: s ? 'uf-tab-stu' : 'uf-tab-prof',
+      stuLineText: s ? '#FAF9F4' : '#151515', profLineText: s ? '#151515' : '#FAF9F4',
+      showStudents: () => this.switchTab('students'), showProfessors: () => this.switchTab('professors'),
+      tabKey: (e) => this.tabKey(e),
+      // pilot form
+      formOpen: !this.state.sent, formDone: !!this.state.sent, hasBooking: !!BOOKING_URL, bookBtn: BOOKING_URL ? 'flex' : 'none', bookingUrl: this.state.bookUrl || BOOKING_URL || '#', hasEmbed: !!this.state.bookEmbed, doneMsg: this.state.embedFailed ? 'Book a time for your intro call.' : "We'll be in touch to set up your intro call.", noEmbed: !this.state.bookEmbed, bookEmbed: this.state.bookEmbed || 'about:blank',
+      submit: (e) => this.submit(e), onField: (e) => this.onField(e),
+      submitLabel: this.state.sending ? 'Sending…' : UF_SUBMIT, busy: this.state.sending ? 'true' : 'false',
+      formMsg: this.state.formMsg || '',
+      errName: this.state.errName, errNameDisp: this.state.errName ? 'block' : 'none', nameInv: this.state.errName ? 'true' : 'false', nameDesc: this.state.errName ? 'uf-err-name' : '', nameEdge: this.state.errName ? 'var(--error-red)' : 'var(--field-edge)',
+      errEmail: this.state.errEmail, errEmailDisp: this.state.errEmail ? 'block' : 'none', emailInv: this.state.errEmail ? 'true' : 'false', emailDesc: this.state.errEmail ? 'uf-err-email' : '', emailEdge: this.state.errEmail ? 'var(--error-red)' : 'var(--field-edge)'
+    };
+    v.howPos = this.state.pin ? 'sticky' : 'static'; v.howTop = this.state.pin ? this.state.howTop + 'px' : 'auto'; v.howPad = (this.state.pin ? this.state.howPad : 0) + 'px';
+    const crops = UF_CROPS[s ? 'S' : 'P'], alts = UF_ALTS[s ? 'S' : 'P'];
+    for (let i = 0; i < 3; i++) {
+      v['t' + i] = steps[i][0]; v['d' + i] = steps[i][1];
+      v['showS' + i] = s; v['showP' + i] = !s;
+      const c = crops[i];
+      v['alt' + i] = alts[i];
+      { // Screen image: the same frame on every step. A close-up region [x, y, w, h] is shown
+        // zoomed inside that frame, under its own window bar, instead of the whole screen.
+        const W = Math.max(120, (this.state.cardW || 312) - 28), fit = W / 640, H = Math.round(426 * fit);
+        v['ih' + i] = (H + 28) + 'px';
+        const reg = (UF_FOCUS[s ? 'S' : 'P'] || [])[i];
+        v['nat' + i] = reg === 'native';
+        if (reg === 'native') {
+          // A phone-sized redraw of the screen, inside the same window frame.
+          v['showP' + i] = false; v['showS' + i] = false; v['fd' + i] = 'block'; v['icp' + i] = 'none'; v['isc' + i] = '1'; v['il' + i] = '0px'; v['it' + i] = '0px';
+        } else if (!reg) {
+          v['isc' + i] = fit.toFixed(4); v['il' + i] = '14px'; v['it' + i] = '14px'; v['icp' + i] = 'none'; v['fd' + i] = 'none';
+        } else {
+          const bar = 22, pad = 10, aw = W - pad * 2, ah = H + 14 - bar - pad * 2;
+          const k = reg[3] ? Math.min(aw / reg[2], ah / reg[3]) : aw / reg[2];
+          const ox = 14 + pad + (aw - reg[2] * k) / 2, oy = 14 + bar + (reg[3] ? pad + (ah - reg[3] * k) / 2 : 6);
+          v['isc' + i] = k.toFixed(4);
+          v['il' + i] = Math.round(ox - reg[0] * k) + 'px';
+          v['it' + i] = Math.round(oy - reg[1] * k) + 'px';
+          v['icp' + i] = 'inset(' + reg[1] + 'px ' + (640 - reg[0] - reg[2]) + 'px ' + (reg[3] ? Math.max(0, 426 - reg[1] - reg[3]) : 0) + 'px ' + reg[0] + 'px)';
+          v['fd' + i] = 'block';
+        }
+      }
+      v['cx' + i] = c.r != null ? 'calc(100% - ' + Math.round((640 - c.r) * UF_CROP) + 'px)' : 'max(' + (-Math.round(c.x * UF_CROP)) + 'px, calc(100% - ' + Math.round(640 * UF_CROP) + 'px))';
+      v['cy' + i] = Math.round(14 - c.y * UF_CROP) + 'px';
+      v['cur' + i] = st === i ? 'step' : 'false';
+      v['go' + i] = () => this.goCard(i);
+      v['dw' + i] = st === i ? '18px' : '6px';
+      v['dc' + i] = st === i ? '#151515' : '#6A675F';
+    }
+    return v;
+  }
+}
+
+__uf.mount(Component);
+
+// Who it's for: as you scroll, the row in the middle of the screen gets the lime marker
+// (like hovering it on desktop); it moves to the next row as you keep scrolling.
+(() => {
+  const rows = [...document.querySelectorAll('#who .uf-row')];
+  if (!rows.length) return;
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const ih = window.innerHeight, line = ih * 0.45;
+    let cur = -1, best = Infinity;
+    rows.forEach((r, i) => {
+      const b = r.getBoundingClientRect();
+      if (b.bottom < 64 + 40 || b.top > ih - 80) return; // only rows actually on screen
+      const d = Math.abs((b.top + b.bottom) / 2 - line);
+      if (d < best) { best = d; cur = i; }
+    });
+    rows.forEach((r, i) => r.classList.toggle('is-lit', i === cur));
+  };
+  window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>

@@ -35,7 +35,8 @@ The form in the Pilot section checks the name and email, then shows the Calendly
 
 ## Still to fill in
 
-- Contact email, LinkedIn and privacy policy links in the footer (`TODO owner` in both pages).
+- The legal name of the controller in `docs/privacy.html` (it says "Unforget, Brussels, Belgium" for now). Update the policy when `PILOT_ENDPOINT` is set, to name the form service.
+- A LinkedIn link in the footer, if wanted.
 - Sources for the 61% vs 40% (Recall) and +16.5% (Spacing) figures (`SOURCE PENDING` comments).
 - A share image (`og:image`) for link previews.
-- The site loads Instrument Sans from Google Fonts and embeds Calendly. Mention both in the privacy policy, or self-host the font.
+- The site loads Instrument Sans from Google Fonts; the privacy policy mentions it. Self-hosting the font would remove Google from the policy.

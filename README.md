@@ -31,11 +31,11 @@ GitHub Pages serves the site from branch `main`, folder `/docs`. Every push to `
 
 The form in the Pilot section checks the name and email, then shows the Calendly booking (`BOOKING_URL` near the top of the script in each page) embedded on the page, with the name and email filled in. If the embed can't load within 6 seconds, it shows a "Book an intro call" button instead.
 
-`PILOT_ENDPOINT` is empty, so form entries are not stored anywhere yet; only people who book reach you, through Calendly. Set it to a form service URL (for example Formspree) to also receive every submission, including university and role.
+`PILOT_ENDPOINT` is the Formspree form (`https://formspree.io/f/xgayokga`). Every submission (name, email, university, role) is emailed to the Formspree account owner, then the visitor goes on to the Calendly booking. If Formspree fails, the visitor still gets the booking.
 
 ## Still to fill in
 
-- The legal name of the controller in `docs/privacy.html` (it says "Unforget, Brussels, Belgium" for now). Update the policy when `PILOT_ENDPOINT` is set, to name the form service.
+- The legal name of the controller in `docs/privacy.html` (it says "Unforget, Brussels, Belgium" for now).
 - A LinkedIn link in the footer, if wanted.
 - Sources for the 61% vs 40% (Recall) and +16.5% (Spacing) figures (`SOURCE PENDING` comments).
 - A share image (`og:image`) for link previews.

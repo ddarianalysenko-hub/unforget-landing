@@ -541,7 +541,7 @@ p{text-wrap:pretty}
 </div>
 </template>
 <script>
-const PILOT_ENDPOINT = ''; // TODO owner: form endpoint
+const PILOT_ENDPOINT = 'https://formspree.io/f/xgayokga';
 const BOOKING_URL = 'https://calendly.com/d-darianalysenko/30min';
 // Booking link with the visitor's name and email filled in (Calendly reads ?name= and ?email=).
 const ufBookUrl = (d) => { if (!BOOKING_URL) return ''; const u = new URL(BOOKING_URL); if (d && d.name) u.searchParams.set('name', d.name); if (d && d.email) u.searchParams.set('email', d.email); return u.toString(); };
@@ -815,7 +815,7 @@ __uf.mount(Component);
     let ok = false;
     try {
       if (PILOT_ENDPOINT) {
-        const res = await fetch(PILOT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
+        const res = await fetch(PILOT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(Object.assign({ _subject: 'Unforget pilot: ' + data.name }, data)) });
         ok = res.ok;
       }
     } catch (err) { ok = false; }

@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-  // Opened on the wrong kind of screen (a shared link, a bookmark)? Switch to the matching layout.
-  if (/(^|\.)unforget\.it\.com$|github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname) && window.matchMedia('(min-width: 768px)').matches) location.replace('desktop.html' + location.search + location.hash);
+  // On the live site: opened on the wrong kind of screen (a shared link, a bookmark)? Switch layouts.
+  // Otherwise show the plain address (unforget.it.com) instead of /mobile.html; reloading it routes back here.
+  if (/(^|\.)unforget\.it\.com$|github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) {
+    if (window.matchMedia('(min-width: 768px)').matches) location.replace('desktop.html' + location.search + location.hash);
+    else if (history.replaceState) history.replaceState(null, '', location.pathname.replace(/[^/]*$/, '') + location.search + location.hash);
+  }
 </script>
 <title>Unforget · the science of learning, built into every course</title>
 <meta name="claude:search" content="The phone layout of the Unforget landing page, a marketing site for a university learning tool. Visitors read about the problem, how it works for professors and students, the research behind it, and can fill in a pilot form. Cream paper look with black ink and a lime highlighter, product mockups of a laptop dashboard and a phone quiz.">

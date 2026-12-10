@@ -20,8 +20,8 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2p
 header,footer{border-color:var(--ink);border-style:solid;border-width:0}
 header{border-bottom-width:2px}footer{border-top-width:2px;margin-top:80px}
 .bar{max-width:760px;margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px}
-.logo{display:flex;align-items:center;gap:4px;font-size:20px;font-weight:700;letter-spacing:-.4px;text-decoration:none}
-.logo span:first-child{background:var(--lime);padding:0 5px;border-radius:4px}
+.logo{display:flex;align-items:center;font-size:20px;font-weight:700;letter-spacing:-.4px;text-decoration:none}
+.logo span{background:linear-gradient(transparent 55%,var(--lime) 55%,var(--lime) 92%,transparent 92%)}
 main{max-width:760px;margin:0 auto;padding:56px 24px 0}
 h1{font-size:clamp(34px,6vw,48px);line-height:1.05;letter-spacing:-1.2px;margin:0 0 12px}
 .updated{color:var(--graphite);margin:0 0 40px;font-size:15px}
@@ -32,7 +32,7 @@ ul{padding-left:22px}li{margin-bottom:6px}
 </style>
 </head>
 <body>
-<header><div class="bar"><a class="logo" href="/" aria-label="Unforget home"><span>un</span><span>forget</span></a><a href="/">Back to the site</a></div></header>
+<header><div class="bar"><a class="logo" href="/" aria-label="Unforget home"><span>un</span>forget</a><a href="/">Back to the site</a></div></header>
 
 <main>
 <h1>Privacy policy</h1>
@@ -71,6 +71,6 @@ ul{padding-left:22px}li{margin-bottom:6px}
 <p class="muted">If we change how we handle personal data, we will update this page and the date at the top.</p>
 </main>
 
-<footer><div class="bar"><a class="logo" href="/" aria-label="Unforget home"><span>un</span><span>forget</span></a><span class="muted">© 2026 · Brussels</span></div></footer>
+<footer><div class="bar"><a class="logo" href="/" aria-label="Unforget home"><span>un</span>forget</a><span class="muted">© 2026 · Brussels</span></div></footer>
 </body>
 </html>

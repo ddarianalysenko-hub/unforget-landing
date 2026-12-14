@@ -38,5 +38,4 @@ The form in the Pilot section checks the name and email, then shows the Calendly
 - Update the controller in `docs/privacy.html` (now Dariana Lysenko as a private person) once a company is registered.
 - A LinkedIn link in the footer, if wanted.
 - Sources for the 61% vs 40% (Recall) and +16.5% (Spacing) figures (`SOURCE PENDING` comments).
-- A share image (`og:image`) for link previews.
 - The site loads Instrument Sans from Google Fonts; the privacy policy mentions it. Self-hosting the font would remove Google from the policy.
